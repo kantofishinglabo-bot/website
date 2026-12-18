@@ -1,0 +1,62 @@
+{
+  "source_meta": {
+    "source_url": "https://www.team-yoshinoya.com/tsuri/diary",
+    "fetched_at": "2026-12-12T17:42:52+07:00"
+  },
+  "reports": [
+    {
+      "boat_name": null,
+      "catch_date": "2026-12-12",
+      "departure_port": null,
+      "fishing_area": "湾奥浅場",
+      "methods": [],
+      "catch_min": 0,
+      "catch_max": 9,
+      "size_cm_max": 113,
+      "size_note": "７５～１１３㎝",
+      "depth_m_min": null,
+      "depth_m_max": null,
+      "hit_pattern": "ジグ６０～８０グラム使用いたします！",
+      "source_meta": {
+        "source_url": "https://www.team-yoshinoya.com/tsuri/diary",
+        "fetched_at": "2026-12-12T17:42:52+07:00"
+      }
+    },
+    {
+      "boat_name": null,
+      "catch_date": "2026-12-11",
+      "departure_port": null,
+      "fishing_area": "湾奥",
+      "methods": [],
+      "catch_min": 1,
+      "catch_max": 7,
+      "size_cm_max": 110,
+      "size_note": "８０～１１０㎝",
+      "depth_m_min": null,
+      "depth_m_max": null,
+      "hit_pattern": null,
+      "source_meta": {
+        "source_url": "https://www.team-yoshinoya.com/tsuri/diary",
+        "fetched_at": "2026-12-12T17:42:52+07:00"
+      }
+    },
+    {
+      "boat_name": null,
+      "catch_date": "2026-12-09",
+      "departure_port": null,
+      "fishing_area": "湾奥の浅場のポイント",
+      "methods": [],
+      "catch_min": 0,
+      "catch_max": 10,
+      "size_cm_max": 105,
+      "size_note": "７５～１０５㎝",
+      "depth_m_min": null,
+      "depth_m_max": null,
+      "hit_pattern": null,
+      "source_meta": {
+        "source_url": "https://www.team-yoshinoya.com/tsuri/diary",
+        "fetched_at": "2026-12-12T17:42:52+07:00"
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "report_date": "2026-12-14",
+  "headline": "今週末の東京湾タチウオ釣行は、北東風を避けられる湾奥から川崎・横浜ラインを本命に据え、水深20〜30m前後の浅場を重点的に狙うのがおすすめです。",
+  "catch_trend_analysis": "直近の釣果データでは、湾奥浅場および川崎沖の水深20〜30mラインで活発な釣果が確認されており、サイズも75〜110cm超の良型混じりで安定した推移を見せています。ヒットパターンとしてはメタルおよびタングステンジグの80〜100gを使用した誘いが主軸となっており、反応のあるタナを正確に捉えることが釣果を伸ばすポイントです。",
+  "area_forecasts": [
+    {
+      "area_name": "横浜・本牧沖",
+      "target_date": "2026-12-19",
+      "weather_summary": "風向・風速は北北東〜北東の2.3〜2.8m/s、波高は0.14〜0.18m、海面水温は15.2℃前後の予報です。",
+      "comfort_level": "◎好条件",
+      "tactical_advice": "若潮の潮回りで潮流が緩やかなため、タナ取りを重要視して探るのが有効です。ジギングでは80g前後のメタルジグを用い、丁寧な誘いで食わせるのがおすすめです。"
+    },
+    {
+      "area_name": "観音崎・走水沖",
+      "target_date": "2026-12-20",
+      "weather_summary": "風向・風速は北北東〜北東の8.8〜9.6m/s、波高は0.66〜0.76m、海面水温は19.0〜19.2℃の予報です。",
+      "comfort_level": "×荒天警戒",
+      "tactical_advice": "中潮の潮回りで北東風が強く外洋性の波高も高くなるため、出船見合わせもしくは湾奥寄りの風裏エリアへの転進が賢明です。"
+    }
+  ],
+  "tackle_recommendations": [
+    {
+      "method_name": "ジギング",
+      "spec_summary": "80〜100g・メタル/タングステン",
+      "tactical_note": "直近の川崎沖および湾奥実績に基づき、80〜100gのウェイトを活用して水深20〜30mの反応のあるタナを正確に捉えるのがおすすめです。",
+      "evidence_basis": "直近釣果記載あり"
+    },
+    {
+      "method_name": "テンヤ",
+      "spec_summary": "40〜50g",
+      "tactical_note": "過去の同水深帯の実績およびPEラインの号数に応じた適切なウェイト選択により、アタリをダイレクトに捉えて掛けにいく釣法が有効です。",
+      "evidence_basis": "蓄積データ水深25〜30m帯実績"
+    },
+    {
+      "method_name": "天秤",
+      "spec_summary": "オモリ40〜60g",
+      "tactical_note": "クッション仕掛けやエサ釣りの安定性を活かし、潮の動きに合わせてオモリ号数を調整しながら手堅く釣果を重ねるのがおすすめです。",
+      "evidence_basis": "蓄積データ水深25〜30m帯実績"
+    }
+  ],
+  "data_limitations": "観音崎・走水沖エリアは12月上旬以降、遊漁船のタチウオ釣果データが途絶えています。水温低下に伴い群れが一時的に移動し、各船宿がカワハギやアジ、マダイなど冬場の他魚種へ出船を切り替えている可能性が高いと考えられます。マイボートで出船する場合は、実績が継続している湾奥〜川崎・横浜ラインを本命に据えるのがおすすめであり、観音崎周辺を探る場合も深場（50〜70m以深）の反応を魚探で手早く確認し、反応が薄ければ早めに見切るのが賢明です。",
+  "evidence_sources": [
+    {
+      "title": "深川 吉野屋 釣果情報",
+      "url": "https://www.team-yoshinoya.com/tsuri/diary"
+    },
+    {
+      "title": "浦安 吉野屋 釣果ブログ",
+      "url": "https://www.funayado-yoshinoya.com/blog/post-1950/"
+    },
+    {
+      "title": "釣りV 浦安 吉久 釣果詳細",
+      "url": "https://www.fishing-v.jp/choka/choka_detail.php?s=147"
+    },
+    {
+      "title": "釣りV 羽田 かめだや 釣果詳細",
+      "url": "https://www.fishing-v.jp/choka/choka_detail.php?s=165"
+    },
+    {
+      "title": "川崎 つり幸 釣果詳細",
+      "url": "https://www.tsurikou.com/search/ChokaDetail/384189/"
+    },
+    {
+      "title": "釣りV 新山下 渡辺釣船店 釣果詳細",
+      "url": "https://www.fishing-v.jp/choka/choka_detail.php?s=172"
+    },
+    {
+      "title": "釣りV 金沢八景 忠彦丸 釣果詳細",
+      "url": "https://www.fishing-v.jp/choka/choka_detail.php?s=185&pageID=1"
+    },
+    {
+      "title": "釣りV 金沢八景 弁天屋 釣果詳細",
+      "url": "https://www.fishing-v.jp/choka/choka_detail.php?s=190"
+    },
+    {
+      "title": "鴨居 五郎丸 釣果情報",
+      "url": "https://www.gorou.co.jp/turika.htm"
+    },
+    {
+      "title": "釣りV 鴨居 一郎丸 釣果詳細",
+      "url": "https://www.fishing-v.jp/choka/choka_detail.php?s=203&pageID=1"
+    },
+    {
+      "title": "釣りV 長浦 こなや丸 釣果詳細",
+      "url": "https://www.fishing-v.jp/choka/choka_detail.php?s=142"
+    },
+    {
+      "title": "Open-Meteo Marine API",
+      "url": "https://open-meteo.com/"
+    }
+  ]
+}

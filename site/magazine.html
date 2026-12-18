@@ -1,0 +1,2724 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KANTO FISHING LAB｜東京湾タチウオ 釣果＆海況ガイド</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --sand: #efeae0;
+      --navy: #0f2942;
+      --ocean: #026aa7;
+      --ocean-soft: #e6f2f8;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2dfd7;
+      --ok-bg: #dcfce7;
+      --ok-fg: #166534;
+      --warn-bg: #fef3c7;
+      --warn-fg: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-fg: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    /* マガジンヘッダー */
+    .mag-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 20px 20px;
+    }
+    .mag-header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+    }
+    .mag-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ocean);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .mag-title {
+      margin: 0;
+      font-family: Georgia, "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .mag-subtitle {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .issue-meta {
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .issue-pill {
+      display: inline-block;
+      background: var(--sand);
+      color: var(--navy);
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    /* 特集リードセクション */
+    .editorial-feature {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 30px;
+      box-shadow: 0 4px 20px rgba(15, 41, 66, 0.04);
+    }
+    .feature-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ocean);
+      background: var(--ocean-soft);
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+    .editorial-headline {
+      margin: 0 0 14px;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
+      font-size: 1.38rem;
+      line-height: 1.5;
+      color: var(--navy);
+    }
+    .editorial-lead {
+      margin: 0 0 18px;
+      font-size: 0.98rem;
+      color: #334155;
+    }
+    .myboat-note {
+      background: var(--sand);
+      border-left: 4px solid var(--navy);
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+    }
+    .note-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .myboat-note p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+    /* セクション見出し */
+    .section-head {
+      margin: 40px 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 8px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--navy);
+    }
+    .section-en {
+      font-family: sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ocean);
+      display: block;
+    }
+    /* マップフレーム */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(15, 41, 66, 0.04);
+    }
+    #tokyo-bay-map {
+      width: 100%;
+      height: 450px;
+    }
+    .map-caption {
+      padding: 12px 18px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .cap-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot-blue {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #0284c7;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #0284c7;
+      display: inline-block;
+    }
+    .dot-amber {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: #d97706;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #d97706;
+      display: inline-block;
+    }
+    /* カードグリッド */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .guide-card, .log-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 12px rgba(15, 41, 66, 0.03);
+    }
+    .guide-meta, .log-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .guide-date, .log-date {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .status-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .pill-good { background: var(--ocean-soft); color: var(--ocean); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .pill-danger { background: var(--danger-bg); color: var(--danger-fg); }
+    .guide-title {
+      margin: 0 0 10px;
+      font-size: 1.06rem;
+      color: var(--navy);
+    }
+    .guide-text {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+    /* タブボタン */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mag-tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+    .mag-tab.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+    /* 釣果ログカード */
+    .log-boat {
+      font-weight: 800;
+      font-size: 1.04rem;
+      color: var(--navy);
+    }
+    .log-port {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+    .dragon-pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--navy);
+      color: #fbbf24;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .log-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .mag-tag {
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .tag-area { background: var(--sand); color: var(--navy); }
+    .tag-method { background: var(--ocean-soft); color: var(--ocean); }
+    .tag-muted { background: #f1f5f9; color: #94a3b8; }
+    .log-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 0 0 12px;
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .log-metrics dt {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .log-metrics dd {
+      margin: 2px 0 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .mag-pattern {
+      font-size: 0.86rem;
+      color: #334155;
+      background: #f8fafc;
+      border-left: 3px solid var(--ocean);
+      padding: 7px 10px;
+      border-radius: 0 6px 6px 0;
+    }
+    .log-link {
+      margin-top: 12px;
+      text-align: right;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    a {
+      color: var(--ocean);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    /* 7日間予報カード */
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .week-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .week-date {
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--navy);
+    }
+    .week-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin: 5px 0;
+    }
+    .w-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .w-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .w-danger { background: var(--danger-bg); color: var(--danger-fg); }
+    .week-wind {
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .week-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .hourly-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .hourly-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--navy);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+    th, td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      background: var(--sand);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .warn-cell {
+      color: var(--danger-fg);
+      font-weight: 700;
+    }
+    .ref-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px 16px 36px;
+      margin: 0;
+      font-size: 0.88rem;
+    }
+    .ref-list li {
+      margin-bottom: 6px;
+    }
+    /* ポップアップ（ライトテーマ最適化） */
+    .leaflet-popup-content-wrapper {
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(15, 41, 66, 0.18);
+    }
+    .popup-title {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: #0f2942;
+      margin-bottom: 6px;
+      border-bottom: 2px solid #efeae0;
+      padding-bottom: 4px;
+    }
+    .popup-item {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #e2dfd7;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .popup-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .popup-weather-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+      margin-top: 4px;
+    }
+    .popup-weather-table th, .popup-weather-table td {
+      padding: 4px 5px;
+      border-bottom: 1px solid #e2dfd7;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .popup-weather-table th {
+      background: #efeae0;
+      color: #0f2942;
+    }
+  </style>
+</head>
+<body>
+  <header class="mag-header">
+    <div class="mag-header-inner">
+      <div>
+        <div class="mag-kicker">OFFSHORE DATA &amp; MARINE JOURNAL</div>
+        <h1 class="mag-title">KANTO FISHING LAB</h1>
+        <div class="mag-subtitle">特集：東京湾タチウオ リアルタイム海況・釣果インテリジェンス</div>
+      </div>
+      <div class="issue-meta">
+        <div class="issue-pill">DATA ISSUE: 2026-12-13</div>
+        <div>Updated 2026.12.13 16:00 JST</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. 特集リード（週末結論＆マイボート視点の考察） -->
+    <section class="editorial-feature">
+      <span class="feature-label">WEEKEND OUTLOOK // 今週末の釣行展望</span>
+      <h2 class="editorial-headline">今週末の東京湾タチウオ釣行は、北東風の影響を考慮し横浜・本牧沖などの風裏エリアが狙い目。外洋寄りは強風・高波に警戒が必要です。</h2>
+      <p class="editorial-lead">直近の釣果データによると、湾奥浅場および川崎沖（水深30m前後）では釣果0〜10尾、サイズは75cm〜113cmの良型が混じり安定した釣果が出ています。一方、観音崎〜猿島沖（水深50〜70m）の過去データでは0〜11尾、サイズ70〜107cmで、天秤やテンヤを用いた深場狙いが展開されています。</p>
+      
+        <aside class="myboat-note">
+          <div class="note-kicker">FIELD NOTE &amp; MY-BOAT INSIGHT｜未出船エリア・魚群動向の考察</div>
+          <p>観音崎・走水沖エリアにおける直近（2026年12月中旬）の具体的な船宿釣果データは今回未取得であり、過去のデータ（12月上旬の鴨居五郎丸の記録）とOpen-Meteoの海況予報をベースに予測を構成しています。</p>
+        </aside>
+        
+    </section>
+
+    <!-- 2. 東京湾チャート -->
+    <div class="section-head">
+      <h2><span class="section-en">TOKYO BAY CHART</span>東京湾リアルタイム釣果＆7日間海況マップ</h2>
+    </div>
+    <div class="map-card">
+      <div id="tokyo-bay-map"></div>
+      <div class="map-caption">
+        <div class="cap-item"><span class="dot-blue"></span>実釣エリア別・最新釣果（クリックで船宿実績を表示）</div>
+        <div class="cap-item"><span class="dot-amber"></span>Open-Meteo 海況観測ブイ（クリックで7日間予報を表示）</div>
+      </div>
+    </div>
+
+    <!-- 3. エリア別攻略ガイド -->
+    <div class="section-head">
+      <h2><span class="section-en">AREA STRATEGY</span>エリア・日程別の海況と推奨タクティクス</h2>
+    </div>
+    <div class="grid-2">
+      
+            <div class="guide-card">
+              <div class="guide-meta">
+                <span class="guide-date">2026-12-14</span>
+                <span class="status-pill pill-danger">×荒天警戒</span>
+              </div>
+              <h3 class="guide-title">観音崎・走水沖</h3>
+              <p class="guide-text"><strong>海況見通し：</strong>風速10.13〜11.80 m/s、波高0.52〜0.84 m、海面水温16.7〜16.8℃。北北東〜北東の強風と高波が予想されます。</p>
+              <p class="guide-text"><strong>攻略アプローチ：</strong>外洋寄りで風波の影響を強く受けるため出船・釣行は警戒が必要です。釣行の際は安全第一で状況判断してください。</p>
+            </div>
+            
+
+            <div class="guide-card">
+              <div class="guide-meta">
+                <span class="guide-date">2026-12-14</span>
+                <span class="status-pill pill-warn">△風裏推奨</span>
+              </div>
+              <h3 class="guide-title">横浜・本牧沖</h3>
+              <p class="guide-text"><strong>海況見通し：</strong>風速6.28〜8.09 m/s、波高0.48〜0.82 m、海面水温15.2〜15.3℃。観音崎方面と比較して風が幾分弱めです。</p>
+              <p class="guide-text"><strong>攻略アプローチ：</strong>北東風に対して比較的影響を受けにくい風裏エリアですが、風速7m/s超の時間帯もあるため状況に注意し、手返しのよい浅場・中深度の狙いを心がけてください。</p>
+            </div>
+            
+
+            <div class="guide-card">
+              <div class="guide-meta">
+                <span class="guide-date">2026-12-14</span>
+                <span class="status-pill pill-danger">×荒天警戒</span>
+              </div>
+              <h3 class="guide-title">富津・第二海堡周辺</h3>
+              <p class="guide-text"><strong>海況見通し：</strong>風速10.04〜12.30 m/s、波高0.52〜0.84 m、海面水温16.7〜16.8℃。北東よりの強い風が吹き抜けます。</p>
+              <p class="guide-text"><strong>攻略アプローチ：</strong>風を遮るものが少なく波高も高くなるため、無理な釣行は避けてください。</p>
+            </div>
+            
+    </div>
+
+    <!-- 4. 船宿別最新ログ -->
+    <div class="section-head">
+      <h2><span class="section-en">VESSEL CATCH LOGS</span>船宿別・最新タチウオ釣果記録（全 7 件）</h2>
+      <div class="tab-row">
+        <button class="mag-tab area-filter active" data-filter="all">すべて</button>
+        <button class="mag-tab area-filter" data-filter="inner">湾奥・川崎エリア</button>
+        <button class="mag-tab area-filter" data-filter="south">横浜・横須賀・走水</button>
+      </div>
+    </div>
+    <div class="grid-2" id="catch-list">
+      
+        <article class="log-card" data-area="inner">
+          <div class="log-top">
+            <div>
+              <span class="log-boat">深川 吉野屋</span>
+              <span class="log-port">東京湾奥・木場</span>
+              
+            </div>
+            <time class="log-date">2026-12-13</time>
+          </div>
+
+          <div class="log-tags">
+            <span class="mag-tag tag-area">実釣エリア：湾奥浅場</span>
+            <span class="mag-tag tag-method">ジギング</span>
+          </div>
+
+          <dl class="log-metrics">
+            <div>
+              <dt>釣果数</dt>
+              <dd>0〜10 本</dd>
+            </div>
+            <div>
+              <dt>サイズ</dt>
+              <dd>７５～１０８㎝</dd>
+            </div>
+            <div>
+              <dt>水深レンジ</dt>
+              <dd>水深未記載</dd>
+            </div>
+          </dl>
+
+          
+
+          <div class="log-link">
+            <a href="https://www.team-yoshinoya.com/tsuri/diary" target="_blank" rel="noopener noreferrer">船宿の公式釣果記事を読む →</a>
+          </div>
+        </article>
+        
+
+        <article class="log-card" data-area="inner">
+          <div class="log-top">
+            <div>
+              <span class="log-boat">深川 吉野屋</span>
+              <span class="log-port">東京湾奥・木場</span>
+              <span class="dragon-pill">DRAGON 110cm+</span>
+            </div>
+            <time class="log-date">2026-12-12</time>
+          </div>
+
+          <div class="log-tags">
+            <span class="mag-tag tag-area">実釣エリア：湾奥浅場</span>
+            <span class="mag-tag tag-method">ジギング</span>
+          </div>
+
+          <dl class="log-metrics">
+            <div>
+              <dt>釣果数</dt>
+              <dd>0〜9 本</dd>
+            </div>
+            <div>
+              <dt>サイズ</dt>
+              <dd>７５～１１３㎝</dd>
+            </div>
+            <div>
+              <dt>水深レンジ</dt>
+              <dd>水深未記載</dd>
+            </div>
+          </dl>
+
+          
+
+          <div class="log-link">
+            <a href="https://www.team-yoshinoya.com/tsuri/diary" target="_blank" rel="noopener noreferrer">船宿の公式釣果記事を読む →</a>
+          </div>
+        </article>
+        
+
+        <article class="log-card" data-area="inner">
+          <div class="log-top">
+            <div>
+              <span class="log-boat">深川 吉野屋</span>
+              <span class="log-port">東京湾奥・木場</span>
+              <span class="dragon-pill">DRAGON 110cm+</span>
+            </div>
+            <time class="log-date">2026-12-11</time>
+          </div>
+
+          <div class="log-tags">
+            <span class="mag-tag tag-area">実釣エリア：湾奥のポイント</span>
+            <span class="mag-tag tag-method">ジギング</span>
+          </div>
+
+          <dl class="log-metrics">
+            <div>
+              <dt>釣果数</dt>
+              <dd>1〜7 本</dd>
+            </div>
+            <div>
+              <dt>サイズ</dt>
+              <dd>８０～１１０㎝</dd>
+            </div>
+            <div>
+              <dt>水深レンジ</dt>
+              <dd>水深未記載</dd>
+            </div>
+          </dl>
+
+          
+
+          <div class="log-link">
+            <a href="https://www.team-yoshinoya.com/tsuri/diary" target="_blank" rel="noopener noreferrer">船宿の公式釣果記事を読む →</a>
+          </div>
+        </article>
+        
+
+        <article class="log-card" data-area="inner">
+          <div class="log-top">
+            <div>
+              <span class="log-boat">浦安 吉野屋</span>
+              <span class="log-port">千葉・浦安</span>
+              
+            </div>
+            <time class="log-date">2026-12-12</time>
+          </div>
+
+          <div class="log-tags">
+            <span class="mag-tag tag-area">実釣エリア：川崎沖</span>
+            <span class="mag-tag tag-muted">釣法未記載</span>
+          </div>
+
+          <dl class="log-metrics">
+            <div>
+              <dt>釣果数</dt>
+              <dd>0〜5 本</dd>
+            </div>
+            <div>
+              <dt>サイズ</dt>
+              <dd>７５ｃｍ～１００ｃｍ</dd>
+            </div>
+            <div>
+              <dt>水深レンジ</dt>
+              <dd>30m</dd>
+            </div>
+          </dl>
+
+          
+
+          <div class="log-link">
+            <a href="https://www.funayado-yoshinoya.com/blog/post-1933/" target="_blank" rel="noopener noreferrer">船宿の公式釣果記事を読む →</a>
+          </div>
+        </article>
+        
+
+        <article class="log-card" data-area="inner">
+          <div class="log-top">
+            <div>
+              <span class="log-boat">浦安 吉野屋</span>
+              <span class="log-port">千葉・浦安</span>
+              
+            </div>
+            <time class="log-date">2026-12-11</time>
+          </div>
+
+          <div class="log-tags">
+            <span class="mag-tag tag-area">実釣エリア：川崎沖</span>
+            <span class="mag-tag tag-muted">釣法未記載</span>
+          </div>
+
+          <dl class="log-metrics">
+            <div>
+              <dt>釣果数</dt>
+              <dd>2〜7 本</dd>
+            </div>
+            <div>
+              <dt>サイズ</dt>
+              <dd>７５ｃｍ～１００ｃｍ</dd>
+            </div>
+            <div>
+              <dt>水深レンジ</dt>
+              <dd>30m</dd>
+            </div>
+          </dl>
+
+          
+
+          <div class="log-link">
+            <a href="https://www.funayado-yoshinoya.com/blog/post-1929/" target="_blank" rel="noopener noreferrer">船宿の公式釣果記事を読む →</a>
+          </div>
+        </article>
+        
+
+        <article class="log-card" data-area="south">
+          <div class="log-top">
+            <div>
+              <span class="log-boat">鴨居 五郎丸</span>
+              <span class="log-port">横須賀・鴨居大室港</span>
+              
+            </div>
+            <time class="log-date">2026-12-06</time>
+          </div>
+
+          <div class="log-tags">
+            <span class="mag-tag tag-area">実釣エリア：観音崎～猿島沖</span>
+            <span class="mag-tag tag-method">天秤</span><span class="mag-tag tag-method">テンヤ</span>
+          </div>
+
+          <dl class="log-metrics">
+            <div>
+              <dt>釣果数</dt>
+              <dd>1〜11 本</dd>
+            </div>
+            <div>
+              <dt>サイズ</dt>
+              <dd>７０～１０７cm</dd>
+            </div>
+            <div>
+              <dt>水深レンジ</dt>
+              <dd>50〜70m</dd>
+            </div>
+          </dl>
+
+          
+
+          <div class="log-link">
+            <a href="https://www.gorou.co.jp/turika.htm" target="_blank" rel="noopener noreferrer">船宿の公式釣果記事を読む →</a>
+          </div>
+        </article>
+        
+
+        <article class="log-card" data-area="south">
+          <div class="log-top">
+            <div>
+              <span class="log-boat">鴨居 五郎丸</span>
+              <span class="log-port">横須賀・鴨居大室港</span>
+              
+            </div>
+            <time class="log-date">2026-12-02</time>
+          </div>
+
+          <div class="log-tags">
+            <span class="mag-tag tag-area">実釣エリア：観音崎～猿島沖</span>
+            <span class="mag-tag tag-method">天秤</span><span class="mag-tag tag-method">テンヤ</span>
+          </div>
+
+          <dl class="log-metrics">
+            <div>
+              <dt>釣果数</dt>
+              <dd>0〜7 本</dd>
+            </div>
+            <div>
+              <dt>サイズ</dt>
+              <dd>７０～１０５cm</dd>
+            </div>
+            <div>
+              <dt>水深レンジ</dt>
+              <dd>50〜70m</dd>
+            </div>
+          </dl>
+
+          
+
+          <div class="log-link">
+            <a href="https://www.gorou.co.jp/turika.htm" target="_blank" rel="noopener noreferrer">船宿の公式釣果記事を読む →</a>
+          </div>
+        </article>
+        
+    </div>
+
+    <!-- 5. 7日間海況予報 -->
+    <div class="section-head">
+      <h2><span class="section-en">7-DAY MARINE FORECAST</span>東京湾3地点・週間海況予報（06:00〜14:00）</h2>
+      <div class="tab-row">
+        <button class="mag-tab weather-tab active" data-target="kannonzaki_hashirimizu">観音崎・走水沖</button><button class="mag-tab weather-tab " data-target="yokohama_honmoku">横浜・本牧沖</button><button class="mag-tab weather-tab " data-target="futtsu_oki">富津・第二海堡周辺</button>
+      </div>
+    </div>
+    
+        <div class="weather-panel" id="panel-kannonzaki_hashirimizu" style="display:block;">
+          <div class="week-grid">
+            
+            <div class="week-card">
+              <div class="week-date">12-13</div>
+              <span class="week-badge w-warn">やや風強</span>
+              <div class="week-wind">最大風 <strong>7.3</strong> m/s</div>
+              <div class="week-sub">波 0.26m ・ 水温 16.4℃</div>
+            </div>
+            
+            <div class="week-card">
+              <div class="week-date">12-14</div>
+              <span class="week-badge w-danger">荒天警戒</span>
+              <div class="week-wind">最大風 <strong>11.8</strong> m/s</div>
+              <div class="week-sub">波 0.84m ・ 水温 16.8℃</div>
+            </div>
+            
+            <div class="week-card">
+              <div class="week-date">12-15</div>
+              <span class="week-badge w-danger">荒天警戒</span>
+              <div class="week-wind">最大風 <strong>9.8</strong> m/s</div>
+              <div class="week-sub">波 0.72m ・ 水温 16.9℃</div>
+            </div>
+            
+            <div class="week-card">
+              <div class="week-date">12-16</div>
+              <span class="week-badge w-warn">やや風強</span>
+              <div class="week-wind">最大風 <strong>8.3</strong> m/s</div>
+              <div class="week-sub">波 0.46m ・ 水温 16.8℃</div>
+            </div>
+            
+            <div class="week-card">
+              <div class="week-date">12-17</div>
+              <span class="week-badge w-ok">出船目安◎</span>
+              <div class="week-wind">最大風 <strong>6.7</strong> m/s</div>
+              <div class="week-sub">波 0.72m ・ 水温 17.4℃</div>
+            </div>
+            
+            <div class="week-card">
+              <div class="week-date">12-18</div>
+              <span class="week-badge w-ok">出船目安◎</span>
+              <div class="week-wind">最大風 <strong>4.2</strong> m/s</div>
+              <div class="week-sub">波 0.66m ・ 水温 18.4℃</div>
+            </div>
+            
+            <div class="week-card">
+              <div class="week-date">12-19</div>
+              <span class="week-badge w-ok">出船目安◎</span>
+              <div class="week-wind">最大風 <strong>4.6</strong> m/s</div>
+              <div class="week-sub">波 0.36m ・ 水温 19.3℃</div>
+            </div>
+            
+          </div>
+          <details class="hourly-box">
+            <summary>時間帯別の詳細気象データ（7日間・06:00〜14:00）を表示する</summary>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>日時（JST）</th>
+                    <th>風速</th>
+                    <th>風向</th>
+                    <th>波高</th>
+                    <th>海面水温</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+            <tr>
+              <td>2026-12-13 06:00</td>
+              <td class="">6.62 m/s</td>
+              <td>25°</td>
+              <td>0.24 m</td>
+              <td>16.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 07:00</td>
+              <td class="">6.76 m/s</td>
+              <td>29°</td>
+              <td>0.24 m</td>
+              <td>16.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 08:00</td>
+              <td class="">7.0 m/s</td>
+              <td>31°</td>
+              <td>0.26 m</td>
+              <td>16.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 09:00</td>
+              <td class="">7.02 m/s</td>
+              <td>26°</td>
+              <td>0.26 m</td>
+              <td>16.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 10:00</td>
+              <td class="">7.35 m/s</td>
+              <td>22°</td>
+              <td>0.26 m</td>
+              <td>16.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 11:00</td>
+              <td class="">7.25 m/s</td>
+              <td>24°</td>
+              <td>0.26 m</td>
+              <td>16.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 12:00</td>
+              <td class="">6.98 m/s</td>
+              <td>25°</td>
+              <td>0.26 m</td>
+              <td>16.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 13:00</td>
+              <td class="">6.23 m/s</td>
+              <td>30°</td>
+              <td>0.26 m</td>
+              <td>16.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 14:00</td>
+              <td class="">5.05 m/s</td>
+              <td>34°</td>
+              <td>0.24 m</td>
+              <td>16.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 06:00</td>
+              <td class="warn-cell">10.13 m/s</td>
+              <td>9°</td>
+              <td>0.52 m</td>
+              <td>16.7 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 07:00</td>
+              <td class="warn-cell">9.91 m/s</td>
+              <td>9°</td>
+              <td>0.58 m</td>
+              <td>16.7 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 08:00</td>
+              <td class="warn-cell">10.55 m/s</td>
+              <td>5°</td>
+              <td>0.66 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 09:00</td>
+              <td class="warn-cell">11.39 m/s</td>
+              <td>7°</td>
+              <td>0.72 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 10:00</td>
+              <td class="warn-cell">11.55 m/s</td>
+              <td>5°</td>
+              <td>0.76 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 11:00</td>
+              <td class="warn-cell">11.21 m/s</td>
+              <td>3°</td>
+              <td>0.8 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 12:00</td>
+              <td class="warn-cell">11.42 m/s</td>
+              <td>4°</td>
+              <td>0.84 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 13:00</td>
+              <td class="warn-cell">11.8 m/s</td>
+              <td>1°</td>
+              <td>0.84 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 14:00</td>
+              <td class="warn-cell">11.52 m/s</td>
+              <td>3°</td>
+              <td>0.84 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 06:00</td>
+              <td class="warn-cell">9.66 m/s</td>
+              <td>36°</td>
+              <td>0.72 m</td>
+              <td>16.9 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 07:00</td>
+              <td class="warn-cell">9.78 m/s</td>
+              <td>37°</td>
+              <td>0.72 m</td>
+              <td>16.9 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 08:00</td>
+              <td class="warn-cell">9.78 m/s</td>
+              <td>37°</td>
+              <td>0.72 m</td>
+              <td>16.9 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 09:00</td>
+              <td class="warn-cell">9.52 m/s</td>
+              <td>36°</td>
+              <td>0.72 m</td>
+              <td>16.9 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 10:00</td>
+              <td class="warn-cell">9.13 m/s</td>
+              <td>35°</td>
+              <td>0.7 m</td>
+              <td>16.9 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 11:00</td>
+              <td class="warn-cell">8.54 m/s</td>
+              <td>33°</td>
+              <td>0.66 m</td>
+              <td>16.9 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 12:00</td>
+              <td class="">7.94 m/s</td>
+              <td>31°</td>
+              <td>0.64 m</td>
+              <td>17.0 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 13:00</td>
+              <td class="">7.53 m/s</td>
+              <td>30°</td>
+              <td>0.6 m</td>
+              <td>17.0 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 14:00</td>
+              <td class="">7.22 m/s</td>
+              <td>31°</td>
+              <td>0.54 m</td>
+              <td>17.0 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 06:00</td>
+              <td class="">7.85 m/s</td>
+              <td>7°</td>
+              <td>0.44 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 07:00</td>
+              <td class="">7.94 m/s</td>
+              <td>6°</td>
+              <td>0.44 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 08:00</td>
+              <td class="">7.96 m/s</td>
+              <td>7°</td>
+              <td>0.46 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 09:00</td>
+              <td class="warn-cell">8.1 m/s</td>
+              <td>9°</td>
+              <td>0.46 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 10:00</td>
+              <td class="warn-cell">8.26 m/s</td>
+              <td>11°</td>
+              <td>0.44 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 11:00</td>
+              <td class="warn-cell">8.34 m/s</td>
+              <td>14°</td>
+              <td>0.44 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 12:00</td>
+              <td class="warn-cell">8.1 m/s</td>
+              <td>18°</td>
+              <td>0.42 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 13:00</td>
+              <td class="">7.18 m/s</td>
+              <td>18°</td>
+              <td>0.4 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 14:00</td>
+              <td class="">6.3 m/s</td>
+              <td>20°</td>
+              <td>0.4 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 06:00</td>
+              <td class="">6.14 m/s</td>
+              <td>10°</td>
+              <td>0.48 m</td>
+              <td>17.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 07:00</td>
+              <td class="">6.25 m/s</td>
+              <td>7°</td>
+              <td>0.5 m</td>
+              <td>17.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 08:00</td>
+              <td class="">6.41 m/s</td>
+              <td>4°</td>
+              <td>0.52 m</td>
+              <td>17.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 09:00</td>
+              <td class="">6.5 m/s</td>
+              <td>0°</td>
+              <td>0.54 m</td>
+              <td>17.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 10:00</td>
+              <td class="">6.6 m/s</td>
+              <td>358°</td>
+              <td>0.56 m</td>
+              <td>17.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 11:00</td>
+              <td class="">6.67 m/s</td>
+              <td>356°</td>
+              <td>0.56 m</td>
+              <td>17.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 12:00</td>
+              <td class="">6.31 m/s</td>
+              <td>356°</td>
+              <td>0.58 m</td>
+              <td>17.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 13:00</td>
+              <td class="">5.26 m/s</td>
+              <td>3°</td>
+              <td>0.64 m</td>
+              <td>17.6 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 14:00</td>
+              <td class="">4.06 m/s</td>
+              <td>19°</td>
+              <td>0.72 m</td>
+              <td>17.7 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 06:00</td>
+              <td class="">2.13 m/s</td>
+              <td>9°</td>
+              <td>0.66 m</td>
+              <td>18.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 07:00</td>
+              <td class="">2.36 m/s</td>
+              <td>5°</td>
+              <td>0.62 m</td>
+              <td>18.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 08:00</td>
+              <td class="">2.25 m/s</td>
+              <td>357°</td>
+              <td>0.6 m</td>
+              <td>18.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 09:00</td>
+              <td class="">1.94 m/s</td>
+              <td>348°</td>
+              <td>0.56 m</td>
+              <td>18.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 10:00</td>
+              <td class="">1.27 m/s</td>
+              <td>334°</td>
+              <td>0.54 m</td>
+              <td>18.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 11:00</td>
+              <td class="">0.71 m/s</td>
+              <td>278°</td>
+              <td>0.5 m</td>
+              <td>18.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 12:00</td>
+              <td class="">1.32 m/s</td>
+              <td>217°</td>
+              <td>0.48 m</td>
+              <td>18.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 13:00</td>
+              <td class="">2.71 m/s</td>
+              <td>203°</td>
+              <td>0.48 m</td>
+              <td>18.6 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 14:00</td>
+              <td class="">4.25 m/s</td>
+              <td>198°</td>
+              <td>0.46 m</td>
+              <td>18.7 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 06:00</td>
+              <td class="">4.64 m/s</td>
+              <td>11°</td>
+              <td>0.36 m</td>
+              <td>19.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 07:00</td>
+              <td class="">4.43 m/s</td>
+              <td>11°</td>
+              <td>0.36 m</td>
+              <td>19.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 08:00</td>
+              <td class="">4.2 m/s</td>
+              <td>12°</td>
+              <td>0.34 m</td>
+              <td>19.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 09:00</td>
+              <td class="">4.03 m/s</td>
+              <td>14°</td>
+              <td>0.34 m</td>
+              <td>19.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 10:00</td>
+              <td class="">3.86 m/s</td>
+              <td>19°</td>
+              <td>0.32 m</td>
+              <td>19.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 11:00</td>
+              <td class="">3.69 m/s</td>
+              <td>25°</td>
+              <td>0.32 m</td>
+              <td>19.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 12:00</td>
+              <td class="">3.58 m/s</td>
+              <td>33°</td>
+              <td>0.3 m</td>
+              <td>19.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 13:00</td>
+              <td class="">3.55 m/s</td>
+              <td>40°</td>
+              <td>0.3 m</td>
+              <td>19.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 14:00</td>
+              <td class="">3.64 m/s</td>
+              <td>47°</td>
+              <td>0.3 m</td>
+              <td>19.4 ℃</td>
+            </tr>
+            
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+        
+        <div class="weather-panel" id="panel-yokohama_honmoku" style="display:none;">
+          <div class="week-grid">
+            
+            <div class="week-card">
+              <div class="week-date">12-13</div>
+              <span class="week-badge w-ok">出船目安◎</span>
+              <div class="week-wind">最大風 <strong>4.3</strong> m/s</div>
+              <div class="week-sub">波 0.22m ・ 水温 15.4℃</div>
+            </div>
+            
+            <div class="week-card">
+              <div class="week-date">12-14</div>
+              <span class="week-badge w-warn">やや風強</span>
+              <div class="week-wind">最大風 <strong>8.1</strong> m/s</div>
+              <div class="week-sub">波 0.82m ・ 水温 15.2℃</div>
+            </div>
+            
+            <div class="week-card">
+              <div class="week-date">12-15</div>
+              <span class="week-badge w-ok">出船目安◎</span>
+              <div class="week-wind">最大風 <strong>6.9</strong> m/s</div>
+              <div class="week-sub">波 0.68m ・ 水温 15.4℃</div>
+            </div>
+            
+            <div class="week-card">
+              <div class="week-date">12-16</div>
+              <span class="week-badge w-ok">出船目安◎</span>
+              <div class="week-wind">最大風 <strong>5.8</strong> m/s</div>
+              <div class="week-sub">波 0.36m ・ 水温 15.5℃</div>
+            </div>
+            
+            <div class="week-card">
+              <div class="week-date">12-17</div>
+              <span class="week-badge w-ok">出船目安◎</span>
+              <div class="week-wind">最大風 <strong>3.7</strong> m/s</div>
+              <div class="week-sub">波 0.44m ・ 水温 15.4℃</div>
+            </div>
+            
+            <div class="week-card">
+              <div class="week-date">12-18</div>
+              <span class="week-badge w-ok">出船目安◎</span>
+              <div class="week-wind">最大風 <strong>1.8</strong> m/s</div>
+              <div class="week-sub">波 0.42m ・ 水温 15.2℃</div>
+            </div>
+            
+            <div class="week-card">
+              <div class="week-date">12-19</div>
+              <span class="week-badge w-ok">出船目安◎</span>
+              <div class="week-wind">最大風 <strong>2.4</strong> m/s</div>
+              <div class="week-sub">波 0.22m ・ 水温 15.2℃</div>
+            </div>
+            
+          </div>
+          <details class="hourly-box">
+            <summary>時間帯別の詳細気象データ（7日間・06:00〜14:00）を表示する</summary>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>日時（JST）</th>
+                    <th>風速</th>
+                    <th>風向</th>
+                    <th>波高</th>
+                    <th>海面水温</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+            <tr>
+              <td>2026-12-13 06:00</td>
+              <td class="">3.57 m/s</td>
+              <td>349°</td>
+              <td>0.22 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 07:00</td>
+              <td class="">3.71 m/s</td>
+              <td>3°</td>
+              <td>0.22 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 08:00</td>
+              <td class="">4.3 m/s</td>
+              <td>360°</td>
+              <td>0.2 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 09:00</td>
+              <td class="">3.73 m/s</td>
+              <td>352°</td>
+              <td>0.2 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 10:00</td>
+              <td class="">4.1 m/s</td>
+              <td>3°</td>
+              <td>0.2 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 11:00</td>
+              <td class="">4.18 m/s</td>
+              <td>17°</td>
+              <td>0.18 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 12:00</td>
+              <td class="">4.12 m/s</td>
+              <td>23°</td>
+              <td>0.18 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 13:00</td>
+              <td class="">3.61 m/s</td>
+              <td>42°</td>
+              <td>0.18 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 14:00</td>
+              <td class="">3.7 m/s</td>
+              <td>52°</td>
+              <td>0.18 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 06:00</td>
+              <td class="">6.28 m/s</td>
+              <td>351°</td>
+              <td>0.48 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 07:00</td>
+              <td class="">6.49 m/s</td>
+              <td>350°</td>
+              <td>0.56 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 08:00</td>
+              <td class="">6.92 m/s</td>
+              <td>349°</td>
+              <td>0.62 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 09:00</td>
+              <td class="">7.38 m/s</td>
+              <td>351°</td>
+              <td>0.7 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 10:00</td>
+              <td class="warn-cell">8.09 m/s</td>
+              <td>351°</td>
+              <td>0.74 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 11:00</td>
+              <td class="">7.83 m/s</td>
+              <td>350°</td>
+              <td>0.78 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 12:00</td>
+              <td class="">7.55 m/s</td>
+              <td>353°</td>
+              <td>0.82 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 13:00</td>
+              <td class="">7.65 m/s</td>
+              <td>353°</td>
+              <td>0.8 m</td>
+              <td>15.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 14:00</td>
+              <td class="">6.93 m/s</td>
+              <td>355°</td>
+              <td>0.8 m</td>
+              <td>15.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 06:00</td>
+              <td class="">6.82 m/s</td>
+              <td>35°</td>
+              <td>0.66 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 07:00</td>
+              <td class="">6.88 m/s</td>
+              <td>36°</td>
+              <td>0.66 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 08:00</td>
+              <td class="">6.88 m/s</td>
+              <td>36°</td>
+              <td>0.68 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 09:00</td>
+              <td class="">6.74 m/s</td>
+              <td>35°</td>
+              <td>0.68 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 10:00</td>
+              <td class="">6.32 m/s</td>
+              <td>35°</td>
+              <td>0.64 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 11:00</td>
+              <td class="">5.8 m/s</td>
+              <td>36°</td>
+              <td>0.6 m</td>
+              <td>15.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 12:00</td>
+              <td class="">5.26 m/s</td>
+              <td>39°</td>
+              <td>0.56 m</td>
+              <td>15.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 13:00</td>
+              <td class="">4.89 m/s</td>
+              <td>41°</td>
+              <td>0.52 m</td>
+              <td>15.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 14:00</td>
+              <td class="">4.74 m/s</td>
+              <td>42°</td>
+              <td>0.48 m</td>
+              <td>15.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 06:00</td>
+              <td class="">5.51 m/s</td>
+              <td>344°</td>
+              <td>0.36 m</td>
+              <td>15.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 07:00</td>
+              <td class="">5.32 m/s</td>
+              <td>344°</td>
+              <td>0.36 m</td>
+              <td>15.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 08:00</td>
+              <td class="">5.53 m/s</td>
+              <td>347°</td>
+              <td>0.36 m</td>
+              <td>15.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 09:00</td>
+              <td class="">5.63 m/s</td>
+              <td>348°</td>
+              <td>0.36 m</td>
+              <td>15.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 10:00</td>
+              <td class="">5.79 m/s</td>
+              <td>350°</td>
+              <td>0.34 m</td>
+              <td>15.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 11:00</td>
+              <td class="">5.41 m/s</td>
+              <td>356°</td>
+              <td>0.34 m</td>
+              <td>15.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 12:00</td>
+              <td class="">5.0 m/s</td>
+              <td>2°</td>
+              <td>0.32 m</td>
+              <td>15.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 13:00</td>
+              <td class="">4.05 m/s</td>
+              <td>96°</td>
+              <td>0.3 m</td>
+              <td>15.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 14:00</td>
+              <td class="">3.44 m/s</td>
+              <td>186°</td>
+              <td>0.3 m</td>
+              <td>15.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 06:00</td>
+              <td class="">2.53 m/s</td>
+              <td>345°</td>
+              <td>0.34 m</td>
+              <td>15.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 07:00</td>
+              <td class="">2.85 m/s</td>
+              <td>345°</td>
+              <td>0.36 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 08:00</td>
+              <td class="">3.36 m/s</td>
+              <td>345°</td>
+              <td>0.38 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 09:00</td>
+              <td class="">3.67 m/s</td>
+              <td>345°</td>
+              <td>0.4 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 10:00</td>
+              <td class="">3.73 m/s</td>
+              <td>342°</td>
+              <td>0.4 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 11:00</td>
+              <td class="">3.66 m/s</td>
+              <td>338°</td>
+              <td>0.4 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 12:00</td>
+              <td class="">3.43 m/s</td>
+              <td>337°</td>
+              <td>0.4 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 13:00</td>
+              <td class="">2.97 m/s</td>
+              <td>340°</td>
+              <td>0.42 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 14:00</td>
+              <td class="">2.38 m/s</td>
+              <td>350°</td>
+              <td>0.44 m</td>
+              <td>15.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 06:00</td>
+              <td class="">1.03 m/s</td>
+              <td>321°</td>
+              <td>0.42 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 07:00</td>
+              <td class="">0.99 m/s</td>
+              <td>311°</td>
+              <td>0.38 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 08:00</td>
+              <td class="">0.9 m/s</td>
+              <td>289°</td>
+              <td>0.36 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 09:00</td>
+              <td class="">0.85 m/s</td>
+              <td>267°</td>
+              <td>0.32 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 10:00</td>
+              <td class="">0.68 m/s</td>
+              <td>234°</td>
+              <td>0.3 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 11:00</td>
+              <td class="">0.76 m/s</td>
+              <td>188°</td>
+              <td>0.28 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 12:00</td>
+              <td class="">1.06 m/s</td>
+              <td>172°</td>
+              <td>0.26 m</td>
+              <td>15.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 13:00</td>
+              <td class="">1.4 m/s</td>
+              <td>182°</td>
+              <td>0.24 m</td>
+              <td>15.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 14:00</td>
+              <td class="">1.8 m/s</td>
+              <td>193°</td>
+              <td>0.24 m</td>
+              <td>15.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 06:00</td>
+              <td class="">2.35 m/s</td>
+              <td>356°</td>
+              <td>0.22 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 07:00</td>
+              <td class="">2.38 m/s</td>
+              <td>352°</td>
+              <td>0.22 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 08:00</td>
+              <td class="">2.35 m/s</td>
+              <td>348°</td>
+              <td>0.2 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 09:00</td>
+              <td class="">2.25 m/s</td>
+              <td>348°</td>
+              <td>0.2 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 10:00</td>
+              <td class="">2.06 m/s</td>
+              <td>354°</td>
+              <td>0.2 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 11:00</td>
+              <td class="">1.81 m/s</td>
+              <td>6°</td>
+              <td>0.2 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 12:00</td>
+              <td class="">1.77 m/s</td>
+              <td>25°</td>
+              <td>0.2 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 13:00</td>
+              <td class="">1.84 m/s</td>
+              <td>43°</td>
+              <td>0.2 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 14:00</td>
+              <td class="">2.12 m/s</td>
+              <td>56°</td>
+              <td>0.22 m</td>
+              <td>15.2 ℃</td>
+            </tr>
+            
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+        
+        <div class="weather-panel" id="panel-futtsu_oki" style="display:none;">
+          <div class="week-grid">
+            
+            <div class="week-card">
+              <div class="week-date">12-13</div>
+              <span class="week-badge w-warn">やや風強</span>
+              <div class="week-wind">最大風 <strong>7.5</strong> m/s</div>
+              <div class="week-sub">波 0.26m ・ 水温 16.4℃</div>
+            </div>
+            
+            <div class="week-card">
+              <div class="week-date">12-14</div>
+              <span class="week-badge w-danger">荒天警戒</span>
+              <div class="week-wind">最大風 <strong>12.3</strong> m/s</div>
+              <div class="week-sub">波 0.84m ・ 水温 16.8℃</div>
+            </div>
+            
+            <div class="week-card">
+              <div class="week-date">12-15</div>
+              <span class="week-badge w-danger">荒天警戒</span>
+              <div class="week-wind">最大風 <strong>10.5</strong> m/s</div>
+              <div class="week-sub">波 0.72m ・ 水温 16.9℃</div>
+            </div>
+            
+            <div class="week-card">
+              <div class="week-date">12-16</div>
+              <span class="week-badge w-warn">やや風強</span>
+              <div class="week-wind">最大風 <strong>8.3</strong> m/s</div>
+              <div class="week-sub">波 0.46m ・ 水温 16.8℃</div>
+            </div>
+            
+            <div class="week-card">
+              <div class="week-date">12-17</div>
+              <span class="week-badge w-ok">出船目安◎</span>
+              <div class="week-wind">最大風 <strong>6.5</strong> m/s</div>
+              <div class="week-sub">波 0.72m ・ 水温 17.4℃</div>
+            </div>
+            
+            <div class="week-card">
+              <div class="week-date">12-18</div>
+              <span class="week-badge w-ok">出船目安◎</span>
+              <div class="week-wind">最大風 <strong>2.9</strong> m/s</div>
+              <div class="week-sub">波 0.66m ・ 水温 18.4℃</div>
+            </div>
+            
+            <div class="week-card">
+              <div class="week-date">12-19</div>
+              <span class="week-badge w-ok">出船目安◎</span>
+              <div class="week-wind">最大風 <strong>4.0</strong> m/s</div>
+              <div class="week-sub">波 0.36m ・ 水温 19.3℃</div>
+            </div>
+            
+          </div>
+          <details class="hourly-box">
+            <summary>時間帯別の詳細気象データ（7日間・06:00〜14:00）を表示する</summary>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>日時（JST）</th>
+                    <th>風速</th>
+                    <th>風向</th>
+                    <th>波高</th>
+                    <th>海面水温</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  
+            <tr>
+              <td>2026-12-13 06:00</td>
+              <td class="">6.43 m/s</td>
+              <td>21°</td>
+              <td>0.24 m</td>
+              <td>16.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 07:00</td>
+              <td class="">6.66 m/s</td>
+              <td>28°</td>
+              <td>0.24 m</td>
+              <td>16.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 08:00</td>
+              <td class="">7.17 m/s</td>
+              <td>30°</td>
+              <td>0.26 m</td>
+              <td>16.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 09:00</td>
+              <td class="">6.98 m/s</td>
+              <td>25°</td>
+              <td>0.26 m</td>
+              <td>16.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 10:00</td>
+              <td class="">7.45 m/s</td>
+              <td>22°</td>
+              <td>0.26 m</td>
+              <td>16.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 11:00</td>
+              <td class="">7.38 m/s</td>
+              <td>27°</td>
+              <td>0.26 m</td>
+              <td>16.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 12:00</td>
+              <td class="">7.25 m/s</td>
+              <td>28°</td>
+              <td>0.26 m</td>
+              <td>16.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 13:00</td>
+              <td class="">6.41 m/s</td>
+              <td>34°</td>
+              <td>0.26 m</td>
+              <td>16.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-13 14:00</td>
+              <td class="">5.19 m/s</td>
+              <td>40°</td>
+              <td>0.24 m</td>
+              <td>16.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 06:00</td>
+              <td class="warn-cell">10.04 m/s</td>
+              <td>5°</td>
+              <td>0.52 m</td>
+              <td>16.7 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 07:00</td>
+              <td class="warn-cell">9.92 m/s</td>
+              <td>4°</td>
+              <td>0.58 m</td>
+              <td>16.7 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 08:00</td>
+              <td class="warn-cell">10.7 m/s</td>
+              <td>1°</td>
+              <td>0.66 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 09:00</td>
+              <td class="warn-cell">11.52 m/s</td>
+              <td>3°</td>
+              <td>0.72 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 10:00</td>
+              <td class="warn-cell">12.21 m/s</td>
+              <td>3°</td>
+              <td>0.76 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 11:00</td>
+              <td class="warn-cell">11.5 m/s</td>
+              <td>360°</td>
+              <td>0.8 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 12:00</td>
+              <td class="warn-cell">11.9 m/s</td>
+              <td>1°</td>
+              <td>0.84 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 13:00</td>
+              <td class="warn-cell">12.3 m/s</td>
+              <td>359°</td>
+              <td>0.84 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-14 14:00</td>
+              <td class="warn-cell">11.8 m/s</td>
+              <td>1°</td>
+              <td>0.84 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 06:00</td>
+              <td class="warn-cell">10.34 m/s</td>
+              <td>38°</td>
+              <td>0.72 m</td>
+              <td>16.9 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 07:00</td>
+              <td class="warn-cell">10.54 m/s</td>
+              <td>38°</td>
+              <td>0.72 m</td>
+              <td>16.9 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 08:00</td>
+              <td class="warn-cell">10.4 m/s</td>
+              <td>38°</td>
+              <td>0.72 m</td>
+              <td>16.9 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 09:00</td>
+              <td class="warn-cell">10.28 m/s</td>
+              <td>37°</td>
+              <td>0.72 m</td>
+              <td>16.9 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 10:00</td>
+              <td class="warn-cell">9.88 m/s</td>
+              <td>36°</td>
+              <td>0.7 m</td>
+              <td>16.9 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 11:00</td>
+              <td class="warn-cell">9.13 m/s</td>
+              <td>35°</td>
+              <td>0.66 m</td>
+              <td>16.9 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 12:00</td>
+              <td class="warn-cell">8.35 m/s</td>
+              <td>34°</td>
+              <td>0.64 m</td>
+              <td>17.0 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 13:00</td>
+              <td class="">7.85 m/s</td>
+              <td>34°</td>
+              <td>0.6 m</td>
+              <td>17.0 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-15 14:00</td>
+              <td class="">7.41 m/s</td>
+              <td>35°</td>
+              <td>0.54 m</td>
+              <td>17.0 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 06:00</td>
+              <td class="">7.9 m/s</td>
+              <td>1°</td>
+              <td>0.44 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 07:00</td>
+              <td class="">7.8 m/s</td>
+              <td>1°</td>
+              <td>0.44 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 08:00</td>
+              <td class="">7.91 m/s</td>
+              <td>3°</td>
+              <td>0.46 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 09:00</td>
+              <td class="">7.93 m/s</td>
+              <td>5°</td>
+              <td>0.46 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 10:00</td>
+              <td class="warn-cell">8.26 m/s</td>
+              <td>7°</td>
+              <td>0.44 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 11:00</td>
+              <td class="warn-cell">8.24 m/s</td>
+              <td>10°</td>
+              <td>0.44 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 12:00</td>
+              <td class="warn-cell">8.01 m/s</td>
+              <td>16°</td>
+              <td>0.42 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 13:00</td>
+              <td class="">6.97 m/s</td>
+              <td>20°</td>
+              <td>0.4 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-16 14:00</td>
+              <td class="">6.0 m/s</td>
+              <td>24°</td>
+              <td>0.4 m</td>
+              <td>16.8 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 06:00</td>
+              <td class="">5.25 m/s</td>
+              <td>19°</td>
+              <td>0.48 m</td>
+              <td>17.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 07:00</td>
+              <td class="">5.27 m/s</td>
+              <td>17°</td>
+              <td>0.5 m</td>
+              <td>17.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 08:00</td>
+              <td class="">5.32 m/s</td>
+              <td>12°</td>
+              <td>0.52 m</td>
+              <td>17.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 09:00</td>
+              <td class="">5.5 m/s</td>
+              <td>8°</td>
+              <td>0.54 m</td>
+              <td>17.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 10:00</td>
+              <td class="">5.93 m/s</td>
+              <td>5°</td>
+              <td>0.56 m</td>
+              <td>17.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 11:00</td>
+              <td class="">6.46 m/s</td>
+              <td>4°</td>
+              <td>0.56 m</td>
+              <td>17.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 12:00</td>
+              <td class="">6.36 m/s</td>
+              <td>4°</td>
+              <td>0.58 m</td>
+              <td>17.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 13:00</td>
+              <td class="">5.2 m/s</td>
+              <td>8°</td>
+              <td>0.64 m</td>
+              <td>17.6 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-17 14:00</td>
+              <td class="">3.58 m/s</td>
+              <td>20°</td>
+              <td>0.72 m</td>
+              <td>17.7 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 06:00</td>
+              <td class="">2.0 m/s</td>
+              <td>1°</td>
+              <td>0.66 m</td>
+              <td>18.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 07:00</td>
+              <td class="">2.17 m/s</td>
+              <td>352°</td>
+              <td>0.62 m</td>
+              <td>18.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 08:00</td>
+              <td class="">2.32 m/s</td>
+              <td>341°</td>
+              <td>0.6 m</td>
+              <td>18.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 09:00</td>
+              <td class="">2.24 m/s</td>
+              <td>333°</td>
+              <td>0.56 m</td>
+              <td>18.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 10:00</td>
+              <td class="">1.75 m/s</td>
+              <td>329°</td>
+              <td>0.54 m</td>
+              <td>18.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 11:00</td>
+              <td class="">1.0 m/s</td>
+              <td>323°</td>
+              <td>0.5 m</td>
+              <td>18.4 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 12:00</td>
+              <td class="">0.5 m/s</td>
+              <td>264°</td>
+              <td>0.48 m</td>
+              <td>18.5 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 13:00</td>
+              <td class="">1.51 m/s</td>
+              <td>214°</td>
+              <td>0.48 m</td>
+              <td>18.6 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-18 14:00</td>
+              <td class="">2.93 m/s</td>
+              <td>207°</td>
+              <td>0.46 m</td>
+              <td>18.7 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 06:00</td>
+              <td class="">3.96 m/s</td>
+              <td>16°</td>
+              <td>0.36 m</td>
+              <td>19.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 07:00</td>
+              <td class="">3.8 m/s</td>
+              <td>16°</td>
+              <td>0.36 m</td>
+              <td>19.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 08:00</td>
+              <td class="">3.62 m/s</td>
+              <td>18°</td>
+              <td>0.34 m</td>
+              <td>19.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 09:00</td>
+              <td class="">3.46 m/s</td>
+              <td>20°</td>
+              <td>0.34 m</td>
+              <td>19.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 10:00</td>
+              <td class="">3.29 m/s</td>
+              <td>26°</td>
+              <td>0.32 m</td>
+              <td>19.2 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 11:00</td>
+              <td class="">3.15 m/s</td>
+              <td>36°</td>
+              <td>0.32 m</td>
+              <td>19.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 12:00</td>
+              <td class="">3.04 m/s</td>
+              <td>48°</td>
+              <td>0.3 m</td>
+              <td>19.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 13:00</td>
+              <td class="">3.16 m/s</td>
+              <td>59°</td>
+              <td>0.3 m</td>
+              <td>19.3 ℃</td>
+            </tr>
+            
+            <tr>
+              <td>2026-12-19 14:00</td>
+              <td class="">3.36 m/s</td>
+              <td>67°</td>
+              <td>0.3 m</td>
+              <td>19.4 ℃</td>
+            </tr>
+            
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+        
+
+    <!-- 6. 根拠ソース -->
+    <div class="section-head">
+      <h2><span class="section-en">PRIMARY SOURCES</span>本レポートの根拠・一次情報ソース一覧</h2>
+    </div>
+    <ul class="ref-list">
+      <li><a href="https://www.team-yoshinoya.com/tsuri/diary" target="_blank" rel="noopener noreferrer">深川 吉野屋 釣果ブログ</a></li>
+<li><a href="https://www.funayado-yoshinoya.com/blog/post-1933/" target="_blank" rel="noopener noreferrer">浦安 吉野屋 釣果ブログ</a></li>
+<li><a href="https://www.funayado-yoshinoya.com/blog/post-1929/" target="_blank" rel="noopener noreferrer">浦安 吉野屋 釣果ブログ(1929)</a></li>
+<li><a href="https://www.gorou.co.jp/turika.htm" target="_blank" rel="noopener noreferrer">鴨居 五郎丸 釣果情報</a></li>
+<li><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo Weather &amp; Marine API</a></li>
+    </ul>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    const MAP_DATA = {"catch_clusters": [{"area_label": "東京湾奥エリア（木場・浦安〜羽田沖）", "lat": 35.585, "lon": 139.835, "max_catch": 10, "max_size_cm": 113, "reports": [{"boat_name": "深川 吉野屋", "catch_date": "2026-12-13", "fishing_area": "湾奥浅場", "methods": ["ジギング"], "catch_min": 0, "catch_max": 10, "size_note": "７５～１０８㎝", "depth_m_min": null, "depth_m_max": null, "hit_pattern": null, "source_url": "https://www.team-yoshinoya.com/tsuri/diary"}, {"boat_name": "深川 吉野屋", "catch_date": "2026-12-12", "fishing_area": "湾奥浅場", "methods": ["ジギング"], "catch_min": 0, "catch_max": 9, "size_note": "７５～１１３㎝", "depth_m_min": null, "depth_m_max": null, "hit_pattern": null, "source_url": "https://www.team-yoshinoya.com/tsuri/diary"}, {"boat_name": "深川 吉野屋", "catch_date": "2026-12-11", "fishing_area": "湾奥のポイント", "methods": ["ジギング"], "catch_min": 1, "catch_max": 7, "size_note": "８０～１１０㎝", "depth_m_min": null, "depth_m_max": null, "hit_pattern": null, "source_url": "https://www.team-yoshinoya.com/tsuri/diary"}]}, {"area_label": "川崎沖エリア", "lat": 35.505, "lon": 139.775, "max_catch": 7, "max_size_cm": 100, "reports": [{"boat_name": "浦安 吉野屋", "catch_date": "2026-12-12", "fishing_area": "川崎沖", "methods": [], "catch_min": 0, "catch_max": 5, "size_note": "７５ｃｍ～１００ｃｍ", "depth_m_min": 30, "depth_m_max": 30, "hit_pattern": null, "source_url": "https://www.funayado-yoshinoya.com/blog/post-1933/"}, {"boat_name": "浦安 吉野屋", "catch_date": "2026-12-11", "fishing_area": "川崎沖", "methods": [], "catch_min": 2, "catch_max": 7, "size_note": "７５ｃｍ～１００ｃｍ", "depth_m_min": 30, "depth_m_max": 30, "hit_pattern": null, "source_url": "https://www.funayado-yoshinoya.com/blog/post-1929/"}]}, {"area_label": "猿島・横須賀沖エリア", "lat": 35.285, "lon": 139.705, "max_catch": 11, "max_size_cm": 107, "reports": [{"boat_name": "鴨居 五郎丸", "catch_date": "2026-12-06", "fishing_area": "観音崎～猿島沖", "methods": ["天秤", "テンヤ"], "catch_min": 1, "catch_max": 11, "size_note": "７０～１０７cm", "depth_m_min": 50, "depth_m_max": 70, "hit_pattern": null, "source_url": "https://www.gorou.co.jp/turika.htm"}, {"boat_name": "鴨居 五郎丸", "catch_date": "2026-12-02", "fishing_area": "観音崎～猿島沖", "methods": ["天秤", "テンヤ"], "catch_min": 0, "catch_max": 7, "size_note": "７０～１０５cm", "depth_m_min": 50, "depth_m_max": 70, "hit_pattern": null, "source_url": "https://www.gorou.co.jp/turika.htm"}]}], "weather_buoys": [{"point_name": "観音崎・走水沖", "lat": 35.26, "lon": 139.75, "daily_summary": [{"date": "12-13", "status": "やや風強", "level": "warn", "max_wind_ms": 7.3, "max_wave_m": 0.26, "avg_temp_c": 16.4}, {"date": "12-14", "status": "荒天警戒", "level": "danger", "max_wind_ms": 11.8, "max_wave_m": 0.84, "avg_temp_c": 16.8}, {"date": "12-15", "status": "荒天警戒", "level": "danger", "max_wind_ms": 9.8, "max_wave_m": 0.72, "avg_temp_c": 16.9}, {"date": "12-16", "status": "やや風強", "level": "warn", "max_wind_ms": 8.3, "max_wave_m": 0.46, "avg_temp_c": 16.8}, {"date": "12-17", "status": "出船目安◎", "level": "ok", "max_wind_ms": 6.7, "max_wave_m": 0.72, "avg_temp_c": 17.4}, {"date": "12-18", "status": "出船目安◎", "level": "ok", "max_wind_ms": 4.2, "max_wave_m": 0.66, "avg_temp_c": 18.4}, {"date": "12-19", "status": "出船目安◎", "level": "ok", "max_wind_ms": 4.6, "max_wave_m": 0.36, "avg_temp_c": 19.3}]}, {"point_name": "横浜・本牧沖", "lat": 35.43, "lon": 139.68, "daily_summary": [{"date": "12-13", "status": "出船目安◎", "level": "ok", "max_wind_ms": 4.3, "max_wave_m": 0.22, "avg_temp_c": 15.4}, {"date": "12-14", "status": "やや風強", "level": "warn", "max_wind_ms": 8.1, "max_wave_m": 0.82, "avg_temp_c": 15.2}, {"date": "12-15", "status": "出船目安◎", "level": "ok", "max_wind_ms": 6.9, "max_wave_m": 0.68, "avg_temp_c": 15.4}, {"date": "12-16", "status": "出船目安◎", "level": "ok", "max_wind_ms": 5.8, "max_wave_m": 0.36, "avg_temp_c": 15.5}, {"date": "12-17", "status": "出船目安◎", "level": "ok", "max_wind_ms": 3.7, "max_wave_m": 0.44, "avg_temp_c": 15.4}, {"date": "12-18", "status": "出船目安◎", "level": "ok", "max_wind_ms": 1.8, "max_wave_m": 0.42, "avg_temp_c": 15.2}, {"date": "12-19", "status": "出船目安◎", "level": "ok", "max_wind_ms": 2.4, "max_wave_m": 0.22, "avg_temp_c": 15.2}]}, {"point_name": "富津・第二海堡周辺", "lat": 35.31, "lon": 139.75, "daily_summary": [{"date": "12-13", "status": "やや風強", "level": "warn", "max_wind_ms": 7.5, "max_wave_m": 0.26, "avg_temp_c": 16.4}, {"date": "12-14", "status": "荒天警戒", "level": "danger", "max_wind_ms": 12.3, "max_wave_m": 0.84, "avg_temp_c": 16.8}, {"date": "12-15", "status": "荒天警戒", "level": "danger", "max_wind_ms": 10.5, "max_wave_m": 0.72, "avg_temp_c": 16.9}, {"date": "12-16", "status": "やや風強", "level": "warn", "max_wind_ms": 8.3, "max_wave_m": 0.46, "avg_temp_c": 16.8}, {"date": "12-17", "status": "出船目安◎", "level": "ok", "max_wind_ms": 6.5, "max_wave_m": 0.72, "avg_temp_c": 17.4}, {"date": "12-18", "status": "出船目安◎", "level": "ok", "max_wind_ms": 2.9, "max_wave_m": 0.66, "avg_temp_c": 18.4}, {"date": "12-19", "status": "出船目安◎", "level": "ok", "max_wind_ms": 4.0, "max_wave_m": 0.36, "avg_temp_c": 19.3}]}]};
+
+    const map = L.map('tokyo-bay-map').setView([35.41, 139.75], 10);
+
+    L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
+      attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a>',
+      maxZoom: 16
+    }).addTo(map);
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    MAP_DATA.catch_clusters.forEach(cluster => {
+      const radius = Math.max(14, Math.min(30, 12 + (cluster.max_catch || 5) * 1.3));
+      const circle = L.circleMarker([cluster.lat, cluster.lon], {
+        radius: radius,
+        fillColor: '#0284c7',
+        color: '#ffffff',
+        weight: 2.5,
+        opacity: 1,
+        fillOpacity: 0.72
+      }).addTo(map);
+
+      let itemsHtml = cluster.reports.map(r => {
+        const catchText = (r.catch_min !== null && r.catch_max !== null)
+          ? `${r.catch_min}〜${r.catch_max}本`
+          : (r.catch_max !== null ? `最大${r.catch_max}本` : '本数未記載');
+        const depthText = (r.depth_m_min !== null)
+          ? (r.depth_m_min === r.depth_m_max ? `${r.depth_m_min}m` : `${r.depth_m_min}〜${r.depth_m_max}m`)
+          : '水深未記載';
+        const methodsText = (r.methods && r.methods.length > 0) ? r.methods.join('・') : '釣法未記載';
+        const hitLine = r.hit_pattern ? `<br>・傾向: ${escapeHtml(r.hit_pattern)}` : '';
+
+        return `
+          <div class="popup-item">
+            <strong>${escapeHtml(r.boat_name)}</strong>（${escapeHtml(r.catch_date || '日付不明')}）<br>
+            ・釣果: <strong>${escapeHtml(catchText)}</strong> / ${escapeHtml(r.size_note || 'サイズ未記載')}<br>
+            ・釣法: ${escapeHtml(methodsText)} / 水深: ${escapeHtml(depthText)}${hitLine}<br>
+            <a href="${escapeHtml(r.source_url)}" target="_blank" rel="noopener noreferrer">公式釣果ページを見る →</a>
+          </div>
+        `;
+      }).join('');
+
+      const popupHtml = `
+        <div class="popup-title">${escapeHtml(cluster.area_label)}</div>
+        ${itemsHtml}
+      `;
+      circle.bindPopup(popupHtml, { maxWidth: 320 });
+    });
+
+    MAP_DATA.weather_buoys.forEach(buoy => {
+      const buoyIcon = L.divIcon({
+        className: 'custom-buoy-icon',
+        html: '<div style="width:14px;height:14px;background:#d97706;border:2px solid #fff;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,0.35);"></div>',
+        iconSize: [14, 14],
+        iconAnchor: [7, 7]
+      });
+
+      const rowsHtml = (buoy.daily_summary || []).map(d => {
+        const color = d.level === 'danger' ? '#991b1b' : (d.level === 'warn' ? '#92400e' : '#166534');
+        const tempStr = d.avg_temp_c !== null ? `${d.avg_temp_c}℃` : '-';
+        return `
+          <tr>
+            <td><strong>${escapeHtml(d.date)}</strong></td>
+            <td style="color:${color};font-weight:700;">${escapeHtml(d.status)}</td>
+            <td>${escapeHtml(d.max_wind_ms)}m/s</td>
+            <td>${escapeHtml(d.max_wave_m)}m</td>
+            <td>${escapeHtml(tempStr)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const marker = L.marker([buoy.lat, buoy.lon], { icon: buoyIcon }).addTo(map);
+      const popupHtml = `
+        <div class="popup-title">海況7日間予報：${escapeHtml(buoy.point_name)}</div>
+        <div style="font-size:0.74rem;color:#64748b;margin-bottom:4px;">※06:00〜14:00の最大風速・最大波高・平均水温</div>
+        <table class="popup-weather-table">
+          <thead>
+            <tr>
+              <th>日付</th>
+              <th>目安</th>
+              <th>最大風</th>
+              <th>波高</th>
+              <th>水温</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      `;
+      marker.bindPopup(popupHtml, { maxWidth: 350 });
+    });
+
+    document.querySelectorAll('.area-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.area-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.log-card').forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.area === filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    document.querySelectorAll('.weather-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.weather-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.target;
+        document.querySelectorAll('.weather-panel').forEach(p => {
+          p.style.display = (p.id === 'panel-' + target) ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+[
+  {
+    "boat_id": "fukagawa_yoshinoya",
+    "boat_name": "深川 吉野屋",
+    "departure_port": "東京湾奥・木場",
+    "catch_url": "https://www.team-yoshinoya.com/tsuri/diary",
+    "page_type": "single_page",
+    "link_selector": null,
+    "default_methods": [
+      "ジギング",
+      "天秤"
+    ]
+  },
+  {
+    "boat_id": "fukagawa_fujimi",
+    "boat_name": "深川 冨士見",
+    "departure_port": "東京湾奥・深川",
+    "catch_url": "https://www.fishing-v.jp/choka/choka_detail.php?s=11201",
+    "page_type": "single_page",
+    "link_selector": null,
+    "default_methods": []
+  },
+  {
+    "boat_id": "higashikasai_suharaya",
+    "boat_name": "東葛西 須原屋",
+    "departure_port": "東京湾奥・東葛西",
+    "catch_url": "https://www.fishing-v.jp/choka/choka_detail.php?s=171",
+    "page_type": "single_page",
+    "link_selector": null,
+    "default_methods": []
+  },
+  {
+    "boat_id": "urayasu_yoshinoya",
+    "boat_name": "浦安 吉野屋",
+    "departure_port": "千葉・浦安",
+    "catch_url": "https://www.funayado-yoshinoya.com/blog/category/result/",
+    "page_type": "article_list",
+    "link_selector": "article a, .entry-title a, h2 a, h3 a",
+    "default_methods": [
+      "ジギング"
+    ]
+  },
+  {
+    "boat_id": "urayasu_yoshikyu",
+    "boat_name": "浦安 吉久",
+    "departure_port": "千葉・浦安",
+    "catch_url": "https://www.fishing-v.jp/choka/choka_detail.php?s=147",
+    "page_type": "single_page",
+    "link_selector": null,
+    "default_methods": [
+      "天秤",
+      "テンヤ"
+    ]
+  },
+  {
+    "boat_id": "haneda_kamiya",
+    "boat_name": "羽田 かみや",
+    "departure_port": "大田区・羽田",
+    "catch_url": "https://www.haneda-kamiya.com/category/Choka/",
+    "page_type": "article_list",
+    "link_selector": "article a, .entry-title a, h2 a, h3 a, a[href*='ChokaDetail']",
+    "default_methods": []
+  },
+  {
+    "boat_id": "haneda_kamedaya",
+    "boat_name": "羽田 かめだや",
+    "departure_port": "大田区・羽田",
+    "catch_url": "https://www.fishing-v.jp/choka/choka_detail.php?s=165",
+    "page_type": "single_page",
+    "link_selector": null,
+    "default_methods": [
+      "天秤",
+      "テンヤ"
+    ]
+  },
+  {
+    "boat_id": "kawasaki_tsurikou",
+    "boat_name": "川崎 つり幸",
+    "departure_port": "神奈川・川崎",
+    "catch_url": "https://www.tsurikou.com/category/Choka/",
+    "page_type": "article_list",
+    "link_selector": "article a, .entry-title a, h2 a, h3 a, a[href*='ChokaDetail']",
+    "default_methods": [
+      "天秤",
+      "テンヤ"
+    ]
+  },
+  {
+    "boat_id": "shinyamashita_watanabe",
+    "boat_name": "新山下 渡辺釣船店",
+    "departure_port": "横浜・新山下",
+    "catch_url": "https://www.fishing-v.jp/choka/choka_detail.php?s=172",
+    "page_type": "single_page",
+    "link_selector": null,
+    "default_methods": [
+      "ジギング",
+      "天秤"
+    ]
+  },
+  {
+    "boat_id": "kanazawa_otaya",
+    "boat_name": "金沢八景 太田屋",
+    "departure_port": "横浜・金沢八景",
+    "catch_url": "https://ootaya.net/",
+    "page_type": "single_page",
+    "link_selector": null,
+    "default_methods": []
+  },
+  {
+    "boat_id": "kanazawa_tadahikomaru",
+    "boat_name": "金沢八景 忠彦丸",
+    "departure_port": "横浜・金沢漁港",
+    "catch_url": "https://www.fishing-v.jp/choka/choka_detail.php?s=185&pageID=1",
+    "page_type": "single_page",
+    "link_selector": null,
+    "default_methods": [
+      "天秤",
+      "テンヤ",
+      "ジギング"
+    ]
+  },
+  {
+    "boat_id": "kanazawa_arakawaya",
+    "boat_name": "金沢八景 荒川屋",
+    "departure_port": "横浜・金沢八景",
+    "catch_url": "https://www.fishing-v.jp/choka/choka_detail.php?s=189",
+    "page_type": "single_page",
+    "link_selector": null,
+    "default_methods": []
+  },
+  {
+    "boat_id": "kanazawa_bentenya",
+    "boat_name": "金沢八景 弁天屋",
+    "departure_port": "横浜・金沢八景",
+    "catch_url": "https://www.fishing-v.jp/choka/choka_detail.php?s=190",
+    "page_type": "single_page",
+    "link_selector": null,
+    "default_methods": []
+  },
+  {
+    "boat_id": "kamoi_goroumaru",
+    "boat_name": "鴨居 五郎丸",
+    "departure_port": "横須賀・鴨居大室港",
+    "catch_url": "https://www.gorou.co.jp/turika.htm",
+    "page_type": "single_page",
+    "link_selector": null,
+    "default_methods": [
+      "天秤",
+      "テンヤ"
+    ]
+  },
+  {
+    "boat_id": "kamoi_ichiromaru",
+    "boat_name": "鴨居 一郎丸",
+    "departure_port": "横須賀・鴨居大室港",
+    "catch_url": "https://www.fishing-v.jp/choka/choka_detail.php?s=203&pageID=1",
+    "page_type": "single_page",
+    "link_selector": null,
+    "default_methods": []
+  },
+  {
+    "boat_id": "hashirimizu_noriyukimaru",
+    "boat_name": "走水 教至丸",
+    "departure_port": "横須賀・走水港",
+    "catch_url": "https://www.noriyukimaru.net/category/Choka/",
+    "page_type": "article_list",
+    "link_selector": "article a, .entry-title a, h2 a, h3 a",
+    "default_methods": []
+  },
+  {
+    "boat_id": "hashirimizu_masanobumaru",
+    "boat_name": "走水 政信丸",
+    "departure_port": "横須賀・走水港",
+    "catch_url": "https://masanobumaru.net/catch.html",
+    "page_type": "single_page",
+    "link_selector": null,
+    "default_methods": []
+  },
+  {
+    "boat_id": "hashirimizu_sekiyoshimaru",
+    "boat_name": "走水 関義丸",
+    "departure_port": "横須賀・走水港",
+    "catch_url": "https://sekiyoshimaru.com/catch.html",
+    "page_type": "single_page",
+    "link_selector": null,
+    "default_methods": []
+  },
+  {
+    "boat_id": "nagaura_konayamaru",
+    "boat_name": "長浦 こなや丸",
+    "departure_port": "千葉・袖ケ浦長浦港",
+    "catch_url": "https://www.fishing-v.jp/choka/choka_detail.php?s=142",
+    "page_type": "single_page",
+    "link_selector": null,
+    "default_methods": []
+  },
+  {
+    "boat_id": "futtsu_kawasakimaru",
+    "boat_name": "富津 川崎丸",
+    "departure_port": "千葉・富津港",
+    "catch_url": "https://www.fishing-v.jp/choka/choka_detail.php?s=151",
+    "page_type": "single_page",
+    "link_selector": null,
+    "default_methods": []
+  }
+]

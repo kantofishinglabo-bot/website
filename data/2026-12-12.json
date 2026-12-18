@@ -1,0 +1,898 @@
+{
+  "collected_date": "2026-12-12",
+  "generated_at": "2026-12-12T20:31:32+09:00",
+  "total_reports": 5,
+  "catch_reports": [
+    {
+      "boat_id": "fukagawa_yoshinoya",
+      "boat_name": "深川 吉野屋",
+      "departure_port": "東京湾奥・木場",
+      "catch_date": "2026-12-12",
+      "fishing_area": "湾奥浅場",
+      "methods": [
+        "ジギング"
+      ],
+      "catch_min": 0,
+      "catch_max": 9,
+      "size_cm_max": 113,
+      "size_note": "７５～１１３㎝",
+      "depth_m_min": null,
+      "depth_m_max": null,
+      "hit_pattern": "ジグ６０～８０グラム",
+      "source_meta": {
+        "source_url": "https://www.team-yoshinoya.com/tsuri/diary",
+        "fetched_at": "2026-12-12T20:31:33+09:00"
+      }
+    },
+    {
+      "boat_id": "fukagawa_yoshinoya",
+      "boat_name": "深川 吉野屋",
+      "departure_port": "東京湾奥・木場",
+      "catch_date": "2026-12-11",
+      "fishing_area": "湾奥",
+      "methods": [],
+      "catch_min": 1,
+      "catch_max": 7,
+      "size_cm_max": 110,
+      "size_note": "８０～１１０㎝",
+      "depth_m_min": null,
+      "depth_m_max": null,
+      "hit_pattern": null,
+      "source_meta": {
+        "source_url": "https://www.team-yoshinoya.com/tsuri/diary",
+        "fetched_at": "2026-12-12T20:31:33+09:00"
+      }
+    },
+    {
+      "boat_id": "fukagawa_yoshinoya",
+      "boat_name": "深川 吉野屋",
+      "departure_port": "東京湾奥・木場",
+      "catch_date": "2026-12-09",
+      "fishing_area": "湾奥の浅場",
+      "methods": [],
+      "catch_min": 0,
+      "catch_max": 10,
+      "size_cm_max": 105,
+      "size_note": "７５～１０５㎝",
+      "depth_m_min": null,
+      "depth_m_max": null,
+      "hit_pattern": null,
+      "source_meta": {
+        "source_url": "https://www.team-yoshinoya.com/tsuri/diary",
+        "fetched_at": "2026-12-12T20:31:33+09:00"
+      }
+    },
+    {
+      "boat_id": "kamoi_goroumaru",
+      "boat_name": "鴨居 五郎丸",
+      "departure_port": "横須賀・鴨居大室港",
+      "catch_date": "2026-12-06",
+      "fishing_area": "観音崎～猿島沖",
+      "methods": [
+        "天秤",
+        "テンヤ"
+      ],
+      "catch_min": 1,
+      "catch_max": 11,
+      "size_cm_max": 107,
+      "size_note": "７０～１０７cm",
+      "depth_m_min": 50,
+      "depth_m_max": 70,
+      "hit_pattern": null,
+      "source_meta": {
+        "source_url": "https://www.gorou.co.jp/turika.htm",
+        "fetched_at": "2026-12-12T20:32:10+09:00"
+      }
+    },
+    {
+      "boat_id": "kamoi_goroumaru",
+      "boat_name": "鴨居 五郎丸",
+      "departure_port": "横須賀・鴨居大室港",
+      "catch_date": "2026-12-02",
+      "fishing_area": "観音崎～猿島沖",
+      "methods": [
+        "天秤",
+        "テンヤ"
+      ],
+      "catch_min": 0,
+      "catch_max": 7,
+      "size_cm_max": 105,
+      "size_note": "７０～１０５cm",
+      "depth_m_min": 50,
+      "depth_m_max": 70,
+      "hit_pattern": null,
+      "source_meta": {
+        "source_url": "https://www.gorou.co.jp/turika.htm",
+        "fetched_at": "2026-12-12T20:32:10+09:00"
+      }
+    }
+  ],
+  "marine_weather": {
+    "source_meta": {
+      "source_name": "Open-Meteo Weather & Marine API",
+      "fetched_at": "2026-12-12T20:33:04+09:00"
+    },
+    "points": [
+      {
+        "point_id": "kannonzaki_hashirimizu",
+        "point_name": "観音崎・走水沖",
+        "lat": 35.26,
+        "lon": 139.75,
+        "hourly_fishing_window": [
+          {
+            "time": "2026-12-12T06:00",
+            "wind_speed_ms": 3.5,
+            "wind_dir_deg": 88,
+            "wave_height_m": 0.28,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-12T07:00",
+            "wind_speed_ms": 3.48,
+            "wind_dir_deg": 18,
+            "wave_height_m": 0.28,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-12T08:00",
+            "wind_speed_ms": 3.98,
+            "wind_dir_deg": 39,
+            "wave_height_m": 0.26,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-12T09:00",
+            "wind_speed_ms": 4.53,
+            "wind_dir_deg": 47,
+            "wave_height_m": 0.26,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-12T10:00",
+            "wind_speed_ms": 4.03,
+            "wind_dir_deg": 44,
+            "wave_height_m": 0.26,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-12T11:00",
+            "wind_speed_ms": 3.49,
+            "wind_dir_deg": 27,
+            "wave_height_m": 0.24,
+            "sea_temp_c": 16.5
+          },
+          {
+            "time": "2026-12-12T12:00",
+            "wind_speed_ms": 3.01,
+            "wind_dir_deg": 4,
+            "wave_height_m": 0.24,
+            "sea_temp_c": 16.5
+          },
+          {
+            "time": "2026-12-12T13:00",
+            "wind_speed_ms": 4.1,
+            "wind_dir_deg": 359,
+            "wave_height_m": 0.24,
+            "sea_temp_c": 16.5
+          },
+          {
+            "time": "2026-12-12T14:00",
+            "wind_speed_ms": 4.32,
+            "wind_dir_deg": 5,
+            "wave_height_m": 0.24,
+            "sea_temp_c": 16.6
+          },
+          {
+            "time": "2026-12-13T06:00",
+            "wind_speed_ms": 6.62,
+            "wind_dir_deg": 27,
+            "wave_height_m": 0.24,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-13T07:00",
+            "wind_speed_ms": 6.67,
+            "wind_dir_deg": 30,
+            "wave_height_m": 0.24,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-13T08:00",
+            "wind_speed_ms": 6.75,
+            "wind_dir_deg": 27,
+            "wave_height_m": 0.26,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-13T09:00",
+            "wind_speed_ms": 6.94,
+            "wind_dir_deg": 25,
+            "wave_height_m": 0.26,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-13T10:00",
+            "wind_speed_ms": 6.94,
+            "wind_dir_deg": 25,
+            "wave_height_m": 0.26,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-13T11:00",
+            "wind_speed_ms": 6.44,
+            "wind_dir_deg": 28,
+            "wave_height_m": 0.24,
+            "sea_temp_c": 16.5
+          },
+          {
+            "time": "2026-12-13T12:00",
+            "wind_speed_ms": 6.55,
+            "wind_dir_deg": 31,
+            "wave_height_m": 0.24,
+            "sea_temp_c": 16.5
+          },
+          {
+            "time": "2026-12-13T13:00",
+            "wind_speed_ms": 5.66,
+            "wind_dir_deg": 36,
+            "wave_height_m": 0.24,
+            "sea_temp_c": 16.5
+          },
+          {
+            "time": "2026-12-13T14:00",
+            "wind_speed_ms": 5.19,
+            "wind_dir_deg": 28,
+            "wave_height_m": 0.26,
+            "sea_temp_c": 16.5
+          },
+          {
+            "time": "2026-12-14T06:00",
+            "wind_speed_ms": 10.26,
+            "wind_dir_deg": 6,
+            "wave_height_m": 0.48,
+            "sea_temp_c": 16.9
+          },
+          {
+            "time": "2026-12-14T07:00",
+            "wind_speed_ms": 10.23,
+            "wind_dir_deg": 9,
+            "wave_height_m": 0.52,
+            "sea_temp_c": 16.9
+          },
+          {
+            "time": "2026-12-14T08:00",
+            "wind_speed_ms": 10.51,
+            "wind_dir_deg": 12,
+            "wave_height_m": 0.54,
+            "sea_temp_c": 16.9
+          },
+          {
+            "time": "2026-12-14T09:00",
+            "wind_speed_ms": 10.99,
+            "wind_dir_deg": 13,
+            "wave_height_m": 0.58,
+            "sea_temp_c": 16.9
+          },
+          {
+            "time": "2026-12-14T10:00",
+            "wind_speed_ms": 11.96,
+            "wind_dir_deg": 12,
+            "wave_height_m": 0.62,
+            "sea_temp_c": 17.0
+          },
+          {
+            "time": "2026-12-14T11:00",
+            "wind_speed_ms": 12.3,
+            "wind_dir_deg": 10,
+            "wave_height_m": 0.68,
+            "sea_temp_c": 17.0
+          },
+          {
+            "time": "2026-12-14T12:00",
+            "wind_speed_ms": 11.84,
+            "wind_dir_deg": 5,
+            "wave_height_m": 0.72,
+            "sea_temp_c": 17.0
+          },
+          {
+            "time": "2026-12-14T13:00",
+            "wind_speed_ms": 11.61,
+            "wind_dir_deg": 2,
+            "wave_height_m": 0.76,
+            "sea_temp_c": 17.0
+          },
+          {
+            "time": "2026-12-14T14:00",
+            "wind_speed_ms": 11.65,
+            "wind_dir_deg": 5,
+            "wave_height_m": 0.82,
+            "sea_temp_c": 17.1
+          },
+          {
+            "time": "2026-12-15T06:00",
+            "wind_speed_ms": 8.16,
+            "wind_dir_deg": 36,
+            "wave_height_m": 0.76,
+            "sea_temp_c": 17.1
+          },
+          {
+            "time": "2026-12-15T07:00",
+            "wind_speed_ms": 8.04,
+            "wind_dir_deg": 38,
+            "wave_height_m": 0.76,
+            "sea_temp_c": 17.1
+          },
+          {
+            "time": "2026-12-15T08:00",
+            "wind_speed_ms": 8.53,
+            "wind_dir_deg": 39,
+            "wave_height_m": 0.78,
+            "sea_temp_c": 17.1
+          },
+          {
+            "time": "2026-12-15T09:00",
+            "wind_speed_ms": 8.23,
+            "wind_dir_deg": 40,
+            "wave_height_m": 0.78,
+            "sea_temp_c": 17.1
+          },
+          {
+            "time": "2026-12-15T10:00",
+            "wind_speed_ms": 7.96,
+            "wind_dir_deg": 39,
+            "wave_height_m": 0.76,
+            "sea_temp_c": 17.1
+          },
+          {
+            "time": "2026-12-15T11:00",
+            "wind_speed_ms": 7.88,
+            "wind_dir_deg": 36,
+            "wave_height_m": 0.72,
+            "sea_temp_c": 17.1
+          },
+          {
+            "time": "2026-12-15T12:00",
+            "wind_speed_ms": 8.03,
+            "wind_dir_deg": 31,
+            "wave_height_m": 0.7,
+            "sea_temp_c": 17.1
+          },
+          {
+            "time": "2026-12-15T13:00",
+            "wind_speed_ms": 7.05,
+            "wind_dir_deg": 33,
+            "wave_height_m": 0.66,
+            "sea_temp_c": 17.1
+          },
+          {
+            "time": "2026-12-15T14:00",
+            "wind_speed_ms": 6.33,
+            "wind_dir_deg": 37,
+            "wave_height_m": 0.62,
+            "sea_temp_c": 17.1
+          }
+        ]
+      },
+      {
+        "point_id": "yokohama_honmoku",
+        "point_name": "横浜・本牧沖",
+        "lat": 35.43,
+        "lon": 139.68,
+        "hourly_fishing_window": [
+          {
+            "time": "2026-12-12T06:00",
+            "wind_speed_ms": 3.8,
+            "wind_dir_deg": 90,
+            "wave_height_m": 0.18,
+            "sea_temp_c": 15.5
+          },
+          {
+            "time": "2026-12-12T07:00",
+            "wind_speed_ms": 2.34,
+            "wind_dir_deg": 20,
+            "wave_height_m": 0.18,
+            "sea_temp_c": 15.5
+          },
+          {
+            "time": "2026-12-12T08:00",
+            "wind_speed_ms": 2.28,
+            "wind_dir_deg": 23,
+            "wave_height_m": 0.18,
+            "sea_temp_c": 15.5
+          },
+          {
+            "time": "2026-12-12T09:00",
+            "wind_speed_ms": 3.75,
+            "wind_dir_deg": 44,
+            "wave_height_m": 0.18,
+            "sea_temp_c": 15.5
+          },
+          {
+            "time": "2026-12-12T10:00",
+            "wind_speed_ms": 3.97,
+            "wind_dir_deg": 49,
+            "wave_height_m": 0.18,
+            "sea_temp_c": 15.5
+          },
+          {
+            "time": "2026-12-12T11:00",
+            "wind_speed_ms": 3.68,
+            "wind_dir_deg": 43,
+            "wave_height_m": 0.2,
+            "sea_temp_c": 15.5
+          },
+          {
+            "time": "2026-12-12T12:00",
+            "wind_speed_ms": 3.18,
+            "wind_dir_deg": 44,
+            "wave_height_m": 0.2,
+            "sea_temp_c": 15.6
+          },
+          {
+            "time": "2026-12-12T13:00",
+            "wind_speed_ms": 2.8,
+            "wind_dir_deg": 35,
+            "wave_height_m": 0.2,
+            "sea_temp_c": 15.6
+          },
+          {
+            "time": "2026-12-12T14:00",
+            "wind_speed_ms": 2.66,
+            "wind_dir_deg": 34,
+            "wave_height_m": 0.18,
+            "sea_temp_c": 15.6
+          },
+          {
+            "time": "2026-12-13T06:00",
+            "wind_speed_ms": 3.21,
+            "wind_dir_deg": 4,
+            "wave_height_m": 0.2,
+            "sea_temp_c": 15.4
+          },
+          {
+            "time": "2026-12-13T07:00",
+            "wind_speed_ms": 3.51,
+            "wind_dir_deg": 5,
+            "wave_height_m": 0.2,
+            "sea_temp_c": 15.4
+          },
+          {
+            "time": "2026-12-13T08:00",
+            "wind_speed_ms": 3.5,
+            "wind_dir_deg": 360,
+            "wave_height_m": 0.22,
+            "sea_temp_c": 15.4
+          },
+          {
+            "time": "2026-12-13T09:00",
+            "wind_speed_ms": 3.4,
+            "wind_dir_deg": 358,
+            "wave_height_m": 0.22,
+            "sea_temp_c": 15.4
+          },
+          {
+            "time": "2026-12-13T10:00",
+            "wind_speed_ms": 3.51,
+            "wind_dir_deg": 3,
+            "wave_height_m": 0.2,
+            "sea_temp_c": 15.4
+          },
+          {
+            "time": "2026-12-13T11:00",
+            "wind_speed_ms": 3.3,
+            "wind_dir_deg": 14,
+            "wave_height_m": 0.2,
+            "sea_temp_c": 15.4
+          },
+          {
+            "time": "2026-12-13T12:00",
+            "wind_speed_ms": 3.74,
+            "wind_dir_deg": 34,
+            "wave_height_m": 0.18,
+            "sea_temp_c": 15.4
+          },
+          {
+            "time": "2026-12-13T13:00",
+            "wind_speed_ms": 4.31,
+            "wind_dir_deg": 44,
+            "wave_height_m": 0.18,
+            "sea_temp_c": 15.4
+          },
+          {
+            "time": "2026-12-13T14:00",
+            "wind_speed_ms": 4.24,
+            "wind_dir_deg": 43,
+            "wave_height_m": 0.18,
+            "sea_temp_c": 15.4
+          },
+          {
+            "time": "2026-12-14T06:00",
+            "wind_speed_ms": 6.28,
+            "wind_dir_deg": 351,
+            "wave_height_m": 0.42,
+            "sea_temp_c": 15.3
+          },
+          {
+            "time": "2026-12-14T07:00",
+            "wind_speed_ms": 6.03,
+            "wind_dir_deg": 354,
+            "wave_height_m": 0.46,
+            "sea_temp_c": 15.3
+          },
+          {
+            "time": "2026-12-14T08:00",
+            "wind_speed_ms": 6.41,
+            "wind_dir_deg": 357,
+            "wave_height_m": 0.48,
+            "sea_temp_c": 15.3
+          },
+          {
+            "time": "2026-12-14T09:00",
+            "wind_speed_ms": 6.81,
+            "wind_dir_deg": 357,
+            "wave_height_m": 0.52,
+            "sea_temp_c": 15.3
+          },
+          {
+            "time": "2026-12-14T10:00",
+            "wind_speed_ms": 7.6,
+            "wind_dir_deg": 359,
+            "wave_height_m": 0.56,
+            "sea_temp_c": 15.3
+          },
+          {
+            "time": "2026-12-14T11:00",
+            "wind_speed_ms": 7.52,
+            "wind_dir_deg": 356,
+            "wave_height_m": 0.62,
+            "sea_temp_c": 15.3
+          },
+          {
+            "time": "2026-12-14T12:00",
+            "wind_speed_ms": 7.67,
+            "wind_dir_deg": 353,
+            "wave_height_m": 0.66,
+            "sea_temp_c": 15.2
+          },
+          {
+            "time": "2026-12-14T13:00",
+            "wind_speed_ms": 7.36,
+            "wind_dir_deg": 353,
+            "wave_height_m": 0.7,
+            "sea_temp_c": 15.2
+          },
+          {
+            "time": "2026-12-14T14:00",
+            "wind_speed_ms": 7.01,
+            "wind_dir_deg": 357,
+            "wave_height_m": 0.74,
+            "sea_temp_c": 15.2
+          },
+          {
+            "time": "2026-12-15T06:00",
+            "wind_speed_ms": 5.55,
+            "wind_dir_deg": 23,
+            "wave_height_m": 0.66,
+            "sea_temp_c": 15.3
+          },
+          {
+            "time": "2026-12-15T07:00",
+            "wind_speed_ms": 5.55,
+            "wind_dir_deg": 26,
+            "wave_height_m": 0.68,
+            "sea_temp_c": 15.3
+          },
+          {
+            "time": "2026-12-15T08:00",
+            "wind_speed_ms": 5.95,
+            "wind_dir_deg": 29,
+            "wave_height_m": 0.7,
+            "sea_temp_c": 15.3
+          },
+          {
+            "time": "2026-12-15T09:00",
+            "wind_speed_ms": 5.85,
+            "wind_dir_deg": 33,
+            "wave_height_m": 0.72,
+            "sea_temp_c": 15.3
+          },
+          {
+            "time": "2026-12-15T10:00",
+            "wind_speed_ms": 5.94,
+            "wind_dir_deg": 36,
+            "wave_height_m": 0.68,
+            "sea_temp_c": 15.3
+          },
+          {
+            "time": "2026-12-15T11:00",
+            "wind_speed_ms": 5.53,
+            "wind_dir_deg": 41,
+            "wave_height_m": 0.64,
+            "sea_temp_c": 15.3
+          },
+          {
+            "time": "2026-12-15T12:00",
+            "wind_speed_ms": 5.82,
+            "wind_dir_deg": 35,
+            "wave_height_m": 0.6,
+            "sea_temp_c": 15.3
+          },
+          {
+            "time": "2026-12-15T13:00",
+            "wind_speed_ms": 4.75,
+            "wind_dir_deg": 34,
+            "wave_height_m": 0.58,
+            "sea_temp_c": 15.4
+          },
+          {
+            "time": "2026-12-15T14:00",
+            "wind_speed_ms": 3.83,
+            "wind_dir_deg": 36,
+            "wave_height_m": 0.54,
+            "sea_temp_c": 15.4
+          }
+        ]
+      },
+      {
+        "point_id": "futtsu_oki",
+        "point_name": "富津・第二海堡周辺",
+        "lat": 35.31,
+        "lon": 139.75,
+        "hourly_fishing_window": [
+          {
+            "time": "2026-12-12T06:00",
+            "wind_speed_ms": 3.72,
+            "wind_dir_deg": 96,
+            "wave_height_m": 0.28,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-12T07:00",
+            "wind_speed_ms": 3.58,
+            "wind_dir_deg": 27,
+            "wave_height_m": 0.28,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-12T08:00",
+            "wind_speed_ms": 4.1,
+            "wind_dir_deg": 43,
+            "wave_height_m": 0.26,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-12T09:00",
+            "wind_speed_ms": 5.02,
+            "wind_dir_deg": 47,
+            "wave_height_m": 0.26,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-12T10:00",
+            "wind_speed_ms": 4.39,
+            "wind_dir_deg": 49,
+            "wave_height_m": 0.26,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-12T11:00",
+            "wind_speed_ms": 3.94,
+            "wind_dir_deg": 36,
+            "wave_height_m": 0.24,
+            "sea_temp_c": 16.5
+          },
+          {
+            "time": "2026-12-12T12:00",
+            "wind_speed_ms": 3.28,
+            "wind_dir_deg": 12,
+            "wave_height_m": 0.24,
+            "sea_temp_c": 16.5
+          },
+          {
+            "time": "2026-12-12T13:00",
+            "wind_speed_ms": 4.46,
+            "wind_dir_deg": 9,
+            "wave_height_m": 0.24,
+            "sea_temp_c": 16.5
+          },
+          {
+            "time": "2026-12-12T14:00",
+            "wind_speed_ms": 4.66,
+            "wind_dir_deg": 15,
+            "wave_height_m": 0.24,
+            "sea_temp_c": 16.6
+          },
+          {
+            "time": "2026-12-13T06:00",
+            "wind_speed_ms": 6.58,
+            "wind_dir_deg": 28,
+            "wave_height_m": 0.24,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-13T07:00",
+            "wind_speed_ms": 6.86,
+            "wind_dir_deg": 31,
+            "wave_height_m": 0.24,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-13T08:00",
+            "wind_speed_ms": 6.93,
+            "wind_dir_deg": 27,
+            "wave_height_m": 0.26,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-13T09:00",
+            "wind_speed_ms": 6.95,
+            "wind_dir_deg": 23,
+            "wave_height_m": 0.26,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-13T10:00",
+            "wind_speed_ms": 6.95,
+            "wind_dir_deg": 23,
+            "wave_height_m": 0.26,
+            "sea_temp_c": 16.4
+          },
+          {
+            "time": "2026-12-13T11:00",
+            "wind_speed_ms": 6.62,
+            "wind_dir_deg": 29,
+            "wave_height_m": 0.24,
+            "sea_temp_c": 16.5
+          },
+          {
+            "time": "2026-12-13T12:00",
+            "wind_speed_ms": 6.85,
+            "wind_dir_deg": 34,
+            "wave_height_m": 0.24,
+            "sea_temp_c": 16.5
+          },
+          {
+            "time": "2026-12-13T13:00",
+            "wind_speed_ms": 6.12,
+            "wind_dir_deg": 38,
+            "wave_height_m": 0.24,
+            "sea_temp_c": 16.5
+          },
+          {
+            "time": "2026-12-13T14:00",
+            "wind_speed_ms": 5.66,
+            "wind_dir_deg": 32,
+            "wave_height_m": 0.26,
+            "sea_temp_c": 16.5
+          },
+          {
+            "time": "2026-12-14T06:00",
+            "wind_speed_ms": 10.41,
+            "wind_dir_deg": 2,
+            "wave_height_m": 0.48,
+            "sea_temp_c": 16.9
+          },
+          {
+            "time": "2026-12-14T07:00",
+            "wind_speed_ms": 10.26,
+            "wind_dir_deg": 6,
+            "wave_height_m": 0.52,
+            "sea_temp_c": 16.9
+          },
+          {
+            "time": "2026-12-14T08:00",
+            "wind_speed_ms": 10.74,
+            "wind_dir_deg": 9,
+            "wave_height_m": 0.54,
+            "sea_temp_c": 16.9
+          },
+          {
+            "time": "2026-12-14T09:00",
+            "wind_speed_ms": 11.32,
+            "wind_dir_deg": 11,
+            "wave_height_m": 0.58,
+            "sea_temp_c": 16.9
+          },
+          {
+            "time": "2026-12-14T10:00",
+            "wind_speed_ms": 12.38,
+            "wind_dir_deg": 10,
+            "wave_height_m": 0.62,
+            "sea_temp_c": 17.0
+          },
+          {
+            "time": "2026-12-14T11:00",
+            "wind_speed_ms": 12.62,
+            "wind_dir_deg": 8,
+            "wave_height_m": 0.68,
+            "sea_temp_c": 17.0
+          },
+          {
+            "time": "2026-12-14T12:00",
+            "wind_speed_ms": 12.31,
+            "wind_dir_deg": 2,
+            "wave_height_m": 0.72,
+            "sea_temp_c": 17.0
+          },
+          {
+            "time": "2026-12-14T13:00",
+            "wind_speed_ms": 12.1,
+            "wind_dir_deg": 360,
+            "wave_height_m": 0.76,
+            "sea_temp_c": 17.0
+          },
+          {
+            "time": "2026-12-14T14:00",
+            "wind_speed_ms": 11.92,
+            "wind_dir_deg": 3,
+            "wave_height_m": 0.82,
+            "sea_temp_c": 17.1
+          },
+          {
+            "time": "2026-12-15T06:00",
+            "wind_speed_ms": 8.8,
+            "wind_dir_deg": 36,
+            "wave_height_m": 0.76,
+            "sea_temp_c": 17.1
+          },
+          {
+            "time": "2026-12-15T07:00",
+            "wind_speed_ms": 8.75,
+            "wind_dir_deg": 39,
+            "wave_height_m": 0.76,
+            "sea_temp_c": 17.1
+          },
+          {
+            "time": "2026-12-15T08:00",
+            "wind_speed_ms": 9.22,
+            "wind_dir_deg": 41,
+            "wave_height_m": 0.78,
+            "sea_temp_c": 17.1
+          },
+          {
+            "time": "2026-12-15T09:00",
+            "wind_speed_ms": 8.99,
+            "wind_dir_deg": 42,
+            "wave_height_m": 0.78,
+            "sea_temp_c": 17.1
+          },
+          {
+            "time": "2026-12-15T10:00",
+            "wind_speed_ms": 8.73,
+            "wind_dir_deg": 40,
+            "wave_height_m": 0.76,
+            "sea_temp_c": 17.1
+          },
+          {
+            "time": "2026-12-15T11:00",
+            "wind_speed_ms": 8.32,
+            "wind_dir_deg": 39,
+            "wave_height_m": 0.72,
+            "sea_temp_c": 17.1
+          },
+          {
+            "time": "2026-12-15T12:00",
+            "wind_speed_ms": 8.71,
+            "wind_dir_deg": 32,
+            "wave_height_m": 0.7,
+            "sea_temp_c": 17.1
+          },
+          {
+            "time": "2026-12-15T13:00",
+            "wind_speed_ms": 7.5,
+            "wind_dir_deg": 37,
+            "wave_height_m": 0.66,
+            "sea_temp_c": 17.1
+          },
+          {
+            "time": "2026-12-15T14:00",
+            "wind_speed_ms": 6.46,
+            "wind_dir_deg": 43,
+            "wave_height_m": 0.62,
+            "sea_temp_c": 17.1
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "report_date": "2026-12-16",
+  "headline": "今週末の東京湾タチウオは風裏となる川崎沖や湾奥エリアの浅場水深20〜30m帯を本命に据えるのがおすすめです。",
+  "catch_trend_analysis": "直近1週間は湾奥から川崎沖にかけての浅場水深20〜30m帯でジギングや天秤仕掛けにより活発な釣果が出ており、最大113cmの良型混じりで安定した釣果が続いています。例年この時期はアーカイブ124件のデータにおいて平均3.0〜21.4本、最大78本の釣果水準であり、主な実績エリアとして湾奥が31件、川崎沖が13件、湾奥浅場が11件、主な釣法としてジギングが45件、天秤が36件を占めています。今年の傾向は例年とほぼ同等ですが、観音崎方面のデータが途絶えている一方で湾奥・川崎沖の浅場でのジギング主体のアプローチが非常に好調である点に違いが見られます。",
+  "area_forecasts": [
+    {
+      "area_name": "川崎沖・湾奥浅場",
+      "target_date": "2026-12-19",
+      "weather_summary": "風向北北東・風速3.0〜3.8m/s、波高0.24〜0.26m、海面水温14.7〜15.2℃で海況は安定しています。",
+      "comfort_level": "◎好条件",
+      "tactical_advice": "若潮の緩潮時はタナが安定するため、80〜100gの鉛・タングステンジグを用いた細やかな反応追いがおすすめです。"
+    },
+    {
+      "area_name": "観音崎・走水沖",
+      "target_date": "2026-12-19",
+      "weather_summary": "風向北北東・風速4.3〜4.6m/s、波高0.38m、海面水温19.1℃の外洋寄り海況です。",
+      "comfort_level": "△風裏推奨",
+      "tactical_advice": "深場50〜70mを狙う場合は魚探で反応を素早く確認し、天秤仕掛けやテンヤで底付近のタナを丁寧に探るのが有効です。"
+    }
+  ],
+  "tackle_recommendations": [
+    {
+      "method_name": "ジギング",
+      "spec_summary": "鉛・タングステンジグ 80〜100g",
+      "tactical_note": "浅場・速潮対応",
+      "evidence_basis": "直近釣果記載あり"
+    },
+    {
+      "method_name": "テンヤ",
+      "spec_summary": "テンヤ 40〜50号",
+      "tactical_note": "深場の底取り重視",
+      "evidence_basis": "蓄積データ水深50〜70m帯実績"
+    },
+    {
+      "method_name": "天秤",
+      "spec_summary": "オモリ 60号",
+      "tactical_note": "タナ安定狙い",
+      "evidence_basis": "蓄積データ水深50〜70m帯実績"
+    }
+  ],
+  "data_limitations": "観音崎・走水沖エリアは12月上旬以降、遊漁船のタチウオ釣果データが途絶えています。水温低下に伴い群れが一時的に移動し、各船宿がカワハギやアジ、マダイなど冬場の他魚種へ出船を切り替えている可能性が高いです。マイボートで出船する場合は、実績が継続している湾奥〜川崎・横浜ラインを本命に据えるのがおすすめであり、観音崎周辺を探る場合も深場の反応を魚探で手早く確認し、反応が薄ければ早めに見切るのが賢明です。",
+  "evidence_sources": [
+    {
+      "title": "深川 吉野屋 2026-12-13釣果",
+      "url": "https://www.team-yoshinoya.com/tsuri/diary"
+    },
+    {
+      "title": "深川 吉野屋 2026-12-12釣果",
+      "url": "https://www.team-yoshinoya.com/tsuri/diary"
+    },
+    {
+      "title": "深川 吉野屋 2026-12-11釣果",
+      "url": "https://www.team-yoshinoya.com/tsuri/diary"
+    },
+    {
+      "title": "浦安 吉野屋 2026-12-13釣果",
+      "url": "https://www.funayado-yoshinoya.com/blog/post-1950/"
+    },
+    {
+      "title": "浦安 吉野屋 2026-12-12釣果",
+      "url": "https://www.funayado-yoshinoya.com/blog/post-1933/"
+    },
+    {
+      "title": "浦安 吉野屋 2026-12-11釣果",
+      "url": "https://www.funayado-yoshinoya.com/blog/post-1929/"
+    },
+    {
+      "title": "浦安 吉久 2026-12-13釣果",
+      "url": "https://www.fishing-v.jp/choka/choka_detail.php?s=147"
+    },
+    {
+      "title": "羽田 かめだや 2026-12-13釣果",
+      "url": "https://www.fishing-v.jp/choka/choka_detail.php?s=165"
+    },
+    {
+      "title": "川崎 つり幸 2026-12-13釣果",
+      "url": "https://www.tsurikou.com/search/ChokaDetail/384189/"
+    },
+    {
+      "title": "新山下 渡辺釣船店 2026-12-15釣果",
+      "url": "https://www.fishing-v.jp/choka/choka_detail.php?s=172"
+    },
+    {
+      "title": "金沢八景 忠彦丸 2026-12-13釣果",
+      "url": "https://www.fishing-v.jp/choka/choka_detail.php?s=185&pageID=1"
+    },
+    {
+      "title": "金沢八景 弁天屋 2026-11-22釣果",
+      "url": "https://www.fishing-v.jp/choka/choka_detail.php?s=190"
+    },
+    {
+      "title": "鴨居 五郎丸 2026-12-15釣果",
+      "url": "https://www.gorou.co.jp/turika.htm"
+    },
+    {
+      "title": "鴨居 一郎丸 2026-11-25釣果",
+      "url": "https://www.fishing-v.jp/choka/choka_detail.php?s=203&pageID=1"
+    },
+    {
+      "title": "Open-Meteo Weather & Marine API",
+      "url": "https://open-meteo.com/"
+    }
+  ]
+}
